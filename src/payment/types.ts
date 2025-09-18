@@ -41,9 +41,9 @@ export type PaymentStatus =
  */
 export interface Price {
   type: PaymentType;                 // Type of payment (subscription or one_time)
-  priceId: string;                   // Stripe price ID (not product id)
-  amount: number;                    // Price amount in currency units (dollars, euros, etc.)
-  currency: string;                  // Currency code (e.g., USD)
+  priceId: string;                   // Payment provider price ID (Alipay/WeChat product id)
+  amount: number;                    // Price amount in currency units (yuan, etc.)
+  currency: string;                  // Currency code (e.g., CNY)
   interval?: PlanInterval;           // Billing interval for recurring payments
   trialPeriodDays?: number;          // Free trial period in days
   allowPromotionCode?: boolean;      // Whether to allow promotion code for this price

@@ -3,7 +3,8 @@ import { getMessagesForLocale } from '@/i18n/messages';
 import { routing } from '@/i18n/routing';
 import { render } from '@react-email/render';
 import type { Locale, Messages } from 'next-intl';
-import { ResendProvider } from './provider/resend';
+import { AliyunDirectMailProvider } from './provider/aliyun-directmail';
+import { TencentSESProvider } from './provider/tencent-ses';
 import {
   type EmailTemplate,
   EmailTemplates,
@@ -35,12 +36,17 @@ export const getMailProvider = (): MailProvider => {
  */
 export const initializeMailProvider = (): MailProvider => {
   if (!mailProvider) {
-    if (websiteConfig.mail.provider === 'resend') {
-      mailProvider = new ResendProvider();
-    } else {
-      throw new Error(
-        `Unsupported mail provider: ${websiteConfig.mail.provider}`
-      );
+    switch (websiteConfig.mail.provider) {
+      case 'aliyun-directmail':
+        mailProvider = new AliyunDirectMailProvider();
+        break;
+      case 'tencent-ses':
+        mailProvider = new TencentSESProvider();
+        break;
+      default:
+        throw new Error(
+          `Unsupported mail provider: ${websiteConfig.mail.provider}. Supported providers: aliyun-directmail, tencent-ses`
+        );
     }
   }
   return mailProvider;

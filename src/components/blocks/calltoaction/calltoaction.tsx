@@ -1,9 +1,9 @@
 import { Button } from '@/components/ui/button';
 import { LocaleLink } from '@/i18n/navigation';
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 
-export default function CallToActionSection() {
-  const t = useTranslations('HomePage.calltoaction');
+export default async function CallToActionSection() {
+  const t = await getTranslations('HomePage.calltoaction');
 
   return (
     <section id="call-to-action" className="px-4 py-24 bg-muted/50">

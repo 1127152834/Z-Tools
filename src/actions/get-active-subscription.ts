@@ -21,12 +21,14 @@ export const getActiveSubscriptionAction = userActionClient
   .action(async ({ ctx }) => {
     const currentUser = (ctx as { user: User }).user;
 
-    // Check if Stripe environment variables are configured
-    const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
-    const stripeWebhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+    // Check if payment provider environment variables are configured
+    const alipayAppId = process.env.ALIPAY_APP_ID;
+    const wechatAppId = process.env.WECHAT_APP_ID;
 
-    if (!stripeSecretKey || !stripeWebhookSecret) {
-      console.log('Stripe environment variables not configured, return');
+    if (!alipayAppId && !wechatAppId) {
+      console.log(
+        'Payment provider environment variables not configured, return'
+      );
       return {
         success: true,
         data: null, // No subscription = free plan

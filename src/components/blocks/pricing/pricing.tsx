@@ -1,9 +1,9 @@
 import { HeaderSection } from '@/components/layout/header-section';
 import { PricingTable } from '@/components/pricing/pricing-table';
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 
-export default function PricingSection() {
-  const t = useTranslations('HomePage.pricing');
+export default async function PricingSection() {
+  const t = await getTranslations('HomePage.pricing');
 
   return (
     <section id="pricing" className="px-4 py-16">

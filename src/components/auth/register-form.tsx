@@ -56,33 +56,45 @@ export const RegisterForm = ({
   // Check if credential login is enabled
   const credentialLoginEnabled = websiteConfig.auth.enableCredentialLogin;
 
-  // turnstile captcha schema
-  const turnstileEnabled = websiteConfig.features.enableTurnstileCaptcha;
-  const captchaSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
-  const captchaConfigured = turnstileEnabled && !!captchaSiteKey;
-  const captchaSchema = captchaConfigured
-    ? z.string().min(1, 'Please complete the captcha')
-    : z.string().optional();
+  // custom captcha schema
+  const customCaptchaEnabled = websiteConfig.features.enableCustomCaptcha;
+  const captchaSchema = customCaptchaEnabled
+    ? z
+        .object({
+          captchaId: z.string(),
+          answer: z.string(),
+        })
+        .optional()
+    : z.any().optional();
 
-  const RegisterSchema = z.object({
-    email: z.email({
-      message: t('emailRequired'),
-    }),
-    password: z.string().min(1, {
-      message: t('passwordRequired'),
-    }),
-    name: z.string().min(1, {
-      message: t('nameRequired'),
-    }),
-    captchaToken: captchaSchema,
-  });
+  const RegisterSchema = z
+    .object({
+      email: z.email({
+        message: t('emailRequired'),
+      }),
+      name: z.string().min(1, {
+        message: t('nameRequired'),
+      }),
+      password: z.string().min(6, {
+        message: t('passwordMinLength'),
+      }),
+      confirmPassword: z.string().min(1, {
+        message: t('confirmPasswordRequired'),
+      }),
+      captchaToken: captchaSchema,
+    })
+    .refine((data) => data.password === data.confirmPassword, {
+      message: t('passwordMismatch'),
+      path: ['confirmPassword'],
+    });
 
   const form = useForm<z.infer<typeof RegisterSchema>>({
     resolver: zodResolver(RegisterSchema),
     defaultValues: {
       email: '',
-      password: '',
       name: '',
+      password: '',
+      confirmPassword: '',
       captchaToken: '',
     },
   });
@@ -95,15 +107,15 @@ export const RegisterForm = ({
   // Function to reset captcha
   const resetCaptcha = () => {
     form.setValue('captchaToken', '');
-    // Try to reset the Turnstile widget if available
+    // Try to reset the custom captcha widget if available
     if (captchaRef.current && typeof captchaRef.current.reset === 'function') {
       captchaRef.current.reset();
     }
   };
 
   const onSubmit = async (values: z.infer<typeof RegisterSchema>) => {
-    // Validate captcha token if turnstile is enabled and site key is available
-    if (captchaConfigured && values.captchaToken) {
+    // Validate captcha token if custom captcha is enabled and token is available
+    if (customCaptchaEnabled && values.captchaToken) {
       setIsPending(true);
       setError('');
       setSuccess('');
@@ -148,20 +160,13 @@ export const RegisterForm = ({
           // sign up success, user information stored in ctx.data
           // console.log("register, success:", ctx.data);
           setSuccess(t('checkEmail'));
-
-          // add affonso affiliate
-          // https://affonso.io/app/affiliate-program/connect
-          if (websiteConfig.features.enableAffonsoAffiliate) {
-            console.log('register, affonso affiliate:', values.email);
-            window.Affonso.signup(values.email);
-          }
         },
         onError: (ctx) => {
           // sign up fail, display the error message
           console.error('register, error:', ctx.error);
           setError(`${ctx.error.status}: ${ctx.error.message}`);
           // Reset captcha on registration error
-          if (captchaConfigured) {
+          if (customCaptchaEnabled) {
             resetCaptcha();
           }
         },
@@ -258,18 +263,42 @@ export const RegisterForm = ({
                   </FormItem>
                 )}
               />
+              <FormField
+                control={form.control}
+                name="confirmPassword"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('confirmPassword')}</FormLabel>
+                    <FormControl>
+                      <Input
+                        {...field}
+                        disabled={isPending}
+                        placeholder="******"
+                        type={showPassword ? 'text' : 'password'}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
             </div>
             <FormError message={error} />
             <FormSuccess message={success} />
-            {captchaConfigured && (
+            {customCaptchaEnabled && (
               <Captcha
                 ref={captchaRef}
-                onSuccess={(token) => form.setValue('captchaToken', token)}
-                validationError={form.formState.errors.captchaToken?.message}
+                onVerify={(isValid, captchaData) => {
+                  if (isValid && captchaData) {
+                    form.setValue('captchaToken', captchaData);
+                  }
+                }}
+                validationError={
+                  form.formState.errors.captchaToken?.message as string
+                }
               />
             )}
             <Button
-              disabled={isPending || (captchaConfigured && !captchaToken)}
+              disabled={isPending || (customCaptchaEnabled && !captchaToken)}
               size="lg"
               type="submit"
               className="cursor-pointer w-full flex items-center justify-center gap-2"

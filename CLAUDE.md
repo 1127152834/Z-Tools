@@ -29,7 +29,7 @@ This is a Next.js 15 full-stack SaaS application with the following key architec
 - **Framework**: Next.js 15 with App Router
 - **Database**: PostgreSQL with Drizzle ORM
 - **Authentication**: Better Auth with social providers (Google, GitHub)
-- **Payments**: Stripe integration with subscription and one-time payments
+- **Payments**: Alipay and WeChat Pay integration with subscription and one-time payments
 - **UI**: Radix UI components with TailwindCSS
 - **State Management**: Zustand for client-side state
 - **Internationalization**: next-intl with English and Chinese locales
@@ -47,7 +47,7 @@ This is a Next.js 15 full-stack SaaS application with the following key architec
 - `src/config/` - Application configuration files
 - `src/i18n/` - Internationalization setup
 - `src/mail/` - Email templates and mail functionality
-- `src/payment/` - Stripe payment integration
+- `src/payment/` - Alipay and WeChat Pay payment integration
 - `src/credits/` - Credit system implementation
 - `content/` - MDX content files for docs and blog
 - `messages/` - Translation files (en.json, zh.json) for internationalization
@@ -60,7 +60,7 @@ This is a Next.js 15 full-stack SaaS application with the following key architec
 - Automatic newsletter subscription on user creation
 
 ### Payment System
-- Stripe integration for subscriptions and one-time payments
+- Alipay and WeChat Pay integration for subscriptions and one-time payments
 - Three pricing tiers: Free, Pro (monthly/yearly), and Lifetime
 - Credit system with packages for pay-per-use features
 - Customer portal for subscription management

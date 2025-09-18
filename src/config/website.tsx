@@ -5,7 +5,7 @@ import type { WebsiteConfig } from '@/types';
  * website config, without translations
  *
  * docs:
- * https://mksaas.com/docs/config/website
+ * https://z-tools.com/docs/config/website
  */
 export const websiteConfig: WebsiteConfig = {
   ui: {
@@ -25,23 +25,21 @@ export const websiteConfig: WebsiteConfig = {
       logoDark: '/logo-dark.png',
     },
     social: {
-      github: 'https://github.com/MkSaaSHQ',
-      twitter: 'https://mksaas.link/twitter',
-      blueSky: 'https://mksaas.link/bsky',
-      discord: 'https://mksaas.link/discord',
-      mastodon: 'https://mksaas.link/mastodon',
-      linkedin: 'https://mksaas.link/linkedin',
-      youtube: 'https://mksaas.link/youtube',
+      github: 'https://github.com/Z-Tools',
+      twitter: 'https://z-tools.com/twitter',
+      blueSky: 'https://z-tools.com/bsky',
+      discord: 'https://z-tools.com/discord',
+      mastodon: 'https://z-tools.com/mastodon',
+      linkedin: 'https://z-tools.com/linkedin',
+      youtube: 'https://z-tools.com/youtube',
     },
   },
   features: {
     enableUpgradeCard: true,
     enableUpdateAvatar: true,
-    enableAffonsoAffiliate: false,
-    enablePromotekitAffiliate: false,
     enableDatafastRevenueTrack: false,
-    enableCrispChat: process.env.NEXT_PUBLIC_DEMO_WEBSITE === 'true',
-    enableTurnstileCaptcha: process.env.NEXT_PUBLIC_DEMO_WEBSITE === 'true',
+    enableCustomerSupportChat: true, // 启用自定义客服聊天系统
+    enableCustomCaptcha: true, // 启用自定义验证码系统（免费）
   },
   routes: {
     defaultLoginRedirect: '/dashboard',
@@ -51,12 +49,13 @@ export const websiteConfig: WebsiteConfig = {
     enableSpeedInsights: false,
   },
   auth: {
-    enableGoogleLogin: true,
-    enableGithubLogin: true,
-    enableCredentialLogin: true,
+    enableWechatLogin: false, // 已禁用微信登录
+    enableWeiboLogin: false, // 已禁用微博登录
+    enableQQLogin: false, // 已禁用QQ登录
+    enableCredentialLogin: true, // 启用邮箱密码登录
   },
   i18n: {
-    defaultLocale: 'en',
+    defaultLocale: 'zh',
     locales: {
       en: {
         flag: '🇺🇸',
@@ -77,13 +76,13 @@ export const websiteConfig: WebsiteConfig = {
     enable: true,
   },
   mail: {
-    provider: 'resend',
-    fromEmail: 'MkSaaS <support@mksaas.com>',
-    supportEmail: 'MkSaaS <support@mksaas.com>',
+    provider: 'aliyun-directmail',
+    fromEmail: 'Z-Tools <noreply@your-domain.com>',
+    supportEmail: 'Z-Tools <support@your-domain.com>',
   },
   newsletter: {
     enable: true,
-    provider: 'resend',
+    provider: 'mail-newsletter',
     autoSubscribeAfterSignUp: true,
   },
   storage: {
@@ -91,7 +90,7 @@ export const websiteConfig: WebsiteConfig = {
     provider: 's3',
   },
   payment: {
-    provider: 'stripe',
+    provider: 'alipay', // 使用支付宝作为默认支付方式
   },
   price: {
     plans: {
@@ -111,16 +110,20 @@ export const websiteConfig: WebsiteConfig = {
         prices: [
           {
             type: PaymentTypes.SUBSCRIPTION,
-            priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_PRO_MONTHLY!,
-            amount: 990,
-            currency: 'USD',
+            priceId:
+              process.env.NEXT_PUBLIC_ALIPAY_PRICE_PRO_MONTHLY ||
+              'alipay_pro_monthly',
+            amount: 29,
+            currency: 'CNY',
             interval: PlanIntervals.MONTH,
           },
           {
             type: PaymentTypes.SUBSCRIPTION,
-            priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_PRO_YEARLY!,
-            amount: 9900,
-            currency: 'USD',
+            priceId:
+              process.env.NEXT_PUBLIC_ALIPAY_PRICE_PRO_YEARLY ||
+              'alipay_pro_yearly',
+            amount: 299,
+            currency: 'CNY',
             interval: PlanIntervals.YEAR,
           },
         ],
@@ -138,9 +141,11 @@ export const websiteConfig: WebsiteConfig = {
         prices: [
           {
             type: PaymentTypes.ONE_TIME,
-            priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_LIFETIME!,
-            amount: 19900,
-            currency: 'USD',
+            priceId:
+              process.env.NEXT_PUBLIC_ALIPAY_PRICE_LIFETIME ||
+              'alipay_lifetime',
+            amount: 599,
+            currency: 'CNY',
             allowPromotionCode: true,
           },
         ],
@@ -169,9 +174,11 @@ export const websiteConfig: WebsiteConfig = {
         amount: 100,
         expireDays: 30,
         price: {
-          priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_CREDITS_BASIC!,
-          amount: 990,
-          currency: 'USD',
+          priceId:
+            process.env.NEXT_PUBLIC_ALIPAY_PRICE_CREDITS_BASIC ||
+            'alipay_credits_basic',
+          amount: 19,
+          currency: 'CNY',
           allowPromotionCode: true,
         },
       },
@@ -181,9 +188,11 @@ export const websiteConfig: WebsiteConfig = {
         amount: 200,
         expireDays: 30,
         price: {
-          priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_CREDITS_STANDARD!,
-          amount: 1490,
-          currency: 'USD',
+          priceId:
+            process.env.NEXT_PUBLIC_ALIPAY_PRICE_CREDITS_STANDARD ||
+            'alipay_credits_standard',
+          amount: 29,
+          currency: 'CNY',
           allowPromotionCode: true,
         },
       },
@@ -193,9 +202,11 @@ export const websiteConfig: WebsiteConfig = {
         amount: 500,
         expireDays: 30,
         price: {
-          priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_CREDITS_PREMIUM!,
-          amount: 3990,
-          currency: 'USD',
+          priceId:
+            process.env.NEXT_PUBLIC_ALIPAY_PRICE_CREDITS_PREMIUM ||
+            'alipay_credits_premium',
+          amount: 59,
+          currency: 'CNY',
           allowPromotionCode: true,
         },
       },
@@ -205,9 +216,11 @@ export const websiteConfig: WebsiteConfig = {
         amount: 1000,
         expireDays: 30,
         price: {
-          priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_CREDITS_ENTERPRISE!,
-          amount: 6990,
-          currency: 'USD',
+          priceId:
+            process.env.NEXT_PUBLIC_ALIPAY_PRICE_CREDITS_ENTERPRISE ||
+            'alipay_credits_enterprise',
+          amount: 99,
+          currency: 'CNY',
           allowPromotionCode: true,
         },
       },

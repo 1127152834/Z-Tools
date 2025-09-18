@@ -1,7 +1,7 @@
 import { HeaderSection } from '@/components/layout/header-section';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent } from '@/components/ui/card';
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 
 type Testimonial = {
   name: string;
@@ -21,8 +21,8 @@ const chunkArray = (
   return result;
 };
 
-export default function TestimonialsSection() {
-  const t = useTranslations('HomePage.testimonials');
+export default async function TestimonialsSection() {
+  const t = await getTranslations('HomePage.testimonials');
 
   const testimonials: Testimonial[] = [
     {

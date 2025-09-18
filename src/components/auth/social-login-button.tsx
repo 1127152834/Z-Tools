@@ -1,8 +1,9 @@
 'use client';
 
 import { DividerWithText } from '@/components/auth/divider-with-text';
-import { GitHubIcon } from '@/components/icons/github';
-import { GoogleIcon } from '@/components/icons/google';
+import { QQIcon } from '@/components/icons/qq';
+import { WechatIcon } from '@/components/icons/wechat';
+import { WeiboIcon } from '@/components/icons/weibo';
 import { Button } from '@/components/ui/button';
 import { websiteConfig } from '@/config/website';
 import { authClient } from '@/lib/auth-client';
@@ -26,8 +27,9 @@ export const SocialLoginButton = ({
   showDivider = true,
 }: SocialLoginButtonProps) => {
   if (
-    !websiteConfig.auth.enableGoogleLogin &&
-    !websiteConfig.auth.enableGithubLogin
+    !websiteConfig.auth.enableWechatLogin &&
+    !websiteConfig.auth.enableWeiboLogin &&
+    !websiteConfig.auth.enableQQLogin
   ) {
     return null;
   }
@@ -42,90 +44,87 @@ export const SocialLoginButton = ({
     locale
   );
   const callbackUrl = propCallbackUrl || paramCallbackUrl || defaultCallbackUrl;
-  const [isLoading, setIsLoading] = useState<'google' | 'github' | null>(null);
+  const [isLoading, setIsLoading] = useState<'wechat' | 'weibo' | 'qq' | null>(
+    null
+  );
   console.log('social login button, callbackUrl', callbackUrl);
 
-  const onClick = async (provider: 'google' | 'github') => {
-    await authClient.signIn.social(
-      {
-        /**
-         * The social provider id
-         * @example "github", "google"
-         */
-        provider: provider,
-        /**
-         * a url to redirect after the user authenticates with the provider
-         * @default "/"
-         */
-        callbackURL: callbackUrl,
-        /**
-         * a url to redirect if an error occurs during the sign in process
-         */
-        errorCallbackURL: Routes.AuthError,
-        /**
-         * a url to redirect if the user is newly registered
-         */
-        // newUserCallbackURL: "/auth/welcome",
-        /**
-         * disable the automatic redirect to the provider.
-         * @default false
-         */
-        // disableRedirect: true,
-      },
-      {
-        onRequest: (ctx) => {
-          // console.log("onRequest", ctx);
-          setIsLoading(provider);
-        },
-        onResponse: (ctx) => {
-          // console.log("onResponse", ctx.response);
-          setIsLoading(null);
-        },
-        onSuccess: (ctx) => {
-          // console.log("onSuccess", ctx.data);
-          setIsLoading(null);
-        },
-        onError: (ctx) => {
-          console.log('social login error', ctx.error.message);
-          setIsLoading(null);
-        },
+  const onClick = async (provider: 'wechat' | 'weibo' | 'qq') => {
+    try {
+      setIsLoading(provider);
+
+      // 对于Generic OAuth providers，我们需要直接跳转到对应的登录URL
+      // Better Auth Generic OAuth 插件会创建 /auth/sign-in/{providerId} 端点
+      const loginUrl = new URL(
+        `/api/auth/sign-in/${provider}`,
+        window.location.origin
+      );
+
+      // 添加回调URL参数
+      if (callbackUrl) {
+        loginUrl.searchParams.set('callbackURL', callbackUrl);
       }
-    );
+
+      // 添加错误回调URL
+      loginUrl.searchParams.set('errorCallbackURL', Routes.AuthError);
+
+      // 直接跳转到OAuth登录页面
+      window.location.href = loginUrl.toString();
+    } catch (error) {
+      console.error('Generic OAuth login error:', error);
+      setIsLoading(null);
+    }
   };
 
   return (
     <div className="w-full flex flex-col gap-4">
       {showDivider && <DividerWithText text={t('or')} />}
-      {websiteConfig.auth.enableGoogleLogin && (
+      {websiteConfig.auth.enableWechatLogin && (
         <Button
           size="lg"
           className="w-full cursor-pointer"
           variant="outline"
-          onClick={() => onClick('google')}
-          disabled={isLoading === 'google'}
+          onClick={() => onClick('wechat')}
+          disabled={isLoading === 'wechat'}
         >
-          {isLoading === 'google' ? (
+          {isLoading === 'wechat' ? (
             <Loader2Icon className="mr-2 size-4 animate-spin" />
           ) : (
-            <GoogleIcon className="size-4 mr-2" />
+            <WechatIcon className="size-4 mr-2" />
           )}
-          <span>{t('signInWithGoogle')}</span>
+          <span>{t('signInWithWechat')}</span>
         </Button>
       )}
-      {websiteConfig.auth.enableGithubLogin && (
+      {websiteConfig.auth.enableWeiboLogin && (
         <Button
           size="lg"
           className="w-full cursor-pointer"
           variant="outline"
-          onClick={() => onClick('github')}
-          disabled={isLoading === 'github'}
+          onClick={() => onClick('weibo')}
+          disabled={isLoading === 'weibo'}
         >
-          {isLoading === 'github' ? (
+          {isLoading === 'weibo' ? (
             <Loader2Icon className="mr-2 size-4 animate-spin" />
           ) : (
-            <GitHubIcon className="size-4 mr-2" />
+            <WeiboIcon className="size-4 mr-2" />
           )}
-          <span>{t('signInWithGitHub')}</span>
+          <span>{t('signInWithWeibo')}</span>
+        </Button>
+      )}
+      {websiteConfig.auth.enableQQLogin && (
+        <Button
+          size="lg"
+          className="w-full cursor-pointer"
+          variant="outline"
+          onClick={() => onClick('qq')}
+          disabled={isLoading === 'qq'}
+        >
+          {isLoading === 'qq' ? (
+            <Loader2Icon className="mr-2 size-4 animate-spin" />
+          ) : (
+            <QQIcon className="size-4 mr-2" />
+          )}
+          <span>{t('signInWithQQ')}</span>
         </Button>
       )}
     </div>

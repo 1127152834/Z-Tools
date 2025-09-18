@@ -1,0 +1,29 @@
+{
+  "mcpServers": {
+    "Tavily": {
+      "command": "npx",
+      "args": ["-y", "tavily-mcp@0.1.4"],
+      "env": {
+        "TAVILY_API_KEY": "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"
+      },
+      "disabled": false,
+      "autoApprove": ["tavily-search"]
+    },
+    "Playwright": {
+      "command": "npx",
+      "args": ["-y", "@executeautomation/playwright-mcp-server"],
+      "env": {},
+      "disabled": false,
+      "autoApprove": []
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"],
+      "env": {
+        "DEFAULT_MINIMUM_TOKENS": "10000"
+      },
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}

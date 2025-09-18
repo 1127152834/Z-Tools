@@ -1,60 +1,29 @@
-import { distributeCreditsToAllUsers } from '@/credits/distribute';
+import { runAllCronJobsManually } from '@/lib/cron-jobs';
 import { NextResponse } from 'next/server';
 
-// Basic authentication middleware
-function validateBasicAuth(request: Request): boolean {
-  const authHeader = request.headers.get('authorization');
-
-  if (!authHeader || !authHeader.startsWith('Basic ')) {
-    return false;
-  }
-
-  // Extract credentials from Authorization header
-  const base64Credentials = authHeader.split(' ')[1];
-  const credentials = Buffer.from(base64Credentials, 'base64').toString(
-    'utf-8'
-  );
-  const [username, password] = credentials.split(':');
-
-  // Validate against environment variables
-  const expectedUsername = process.env.CRON_JOBS_USERNAME;
-  const expectedPassword = process.env.CRON_JOBS_PASSWORD;
-
-  if (!expectedUsername || !expectedPassword) {
-    console.error(
-      'Basic auth credentials not configured in environment variables'
-    );
-    return false;
-  }
-
-  return username === expectedUsername && password === expectedPassword;
-}
-
 /**
- * distribute credits to all users daily
+ * Manual trigger for all cron jobs - for testing and manual execution
+ * No authentication required since this replaces the old external cron system
  */
-export async function GET(request: Request) {
-  // Validate basic authentication
-  if (!validateBasicAuth(request)) {
-    console.error('distribute credits unauthorized');
-    return new NextResponse('Unauthorized', {
-      status: 401,
-      headers: {
-        'WWW-Authenticate': 'Basic realm="Secure Area"',
-      },
-    });
-  }
+export async function GET() {
+  try {
+    console.log('API: Manual cron jobs execution triggered');
+    await runAllCronJobsManually();
 
-  console.log('route: distribute credits start');
-  const { usersCount, processedCount, errorCount } =
-    await distributeCreditsToAllUsers();
-  console.log(
-    `route: distribute credits end, users: ${usersCount}, processed: ${processedCount}, errors: ${errorCount}`
-  );
-  return NextResponse.json({
-    message: `distribute credits success, users: ${usersCount}, processed: ${processedCount}, errors: ${errorCount}`,
-    usersCount,
-    processedCount,
-    errorCount,
-  });
+    return NextResponse.json({
+      success: true,
+      message: 'All cron jobs executed successfully',
+      timestamp: new Date().toISOString(),
+    });
+  } catch (error) {
+    console.error('API: Manual cron jobs execution failed:', error);
+    return NextResponse.json(
+      {
+        success: false,
+        error: error instanceof Error ? error.message : 'Unknown error',
+        timestamp: new Date().toISOString(),
+      },
+      { status: 500 }
+    );
+  }
 }

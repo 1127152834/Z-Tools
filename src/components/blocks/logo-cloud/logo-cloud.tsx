@@ -1,7 +1,7 @@
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 
-export default function LogoCloudSection() {
-  const t = useTranslations('HomePage.logocloud');
+export default async function LogoCloudSection() {
+  const t = await getTranslations('HomePage.logocloud');
 
   return (
     <section id="logo-cloud" className="bg-muted/50 px-4 py-16">

@@ -11,6 +11,7 @@ import { subscribe } from '@/newsletter';
 import { type User, betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { admin } from 'better-auth/plugins';
+import { genericOAuth } from 'better-auth/plugins/generic-oauth';
 import { parse as parseCookies } from 'cookie';
 import type { Locale } from 'next-intl';
 import { getAllPricePlans } from './price-plan';
@@ -46,7 +47,7 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
     // https://www.better-auth.com/docs/concepts/email#2-require-email-verification
-    requireEmailVerification: true,
+    requireEmailVerification: false, // 禁用邮箱验证，用户注册后可直接登录
     // https://www.better-auth.com/docs/authentication/email-password#forget-password
     async sendResetPassword({ user, url }, request) {
       const locale = getLocaleFromRequest(request);
@@ -82,23 +83,15 @@ export const auth = betterAuth({
       });
     },
   },
-  socialProviders: {
-    // https://www.better-auth.com/docs/authentication/github
-    github: {
-      clientId: process.env.GITHUB_CLIENT_ID!,
-      clientSecret: process.env.GITHUB_CLIENT_SECRET!,
-    },
-    // https://www.better-auth.com/docs/authentication/google
-    google: {
-      clientId: process.env.GOOGLE_CLIENT_ID!,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
-    },
-  },
+  // socialProviders: {
+  //   // 移除GitHub和Google登录，使用Generic OAuth插件替代
+  // },
   account: {
     // https://www.better-auth.com/docs/concepts/users-accounts#account-linking
     accountLinking: {
       enabled: true,
-      trustedProviders: ['google', 'github'],
+      // 第三方登录已禁用，如需启用请取消注释并配置相应环境变量
+      // trustedProviders: ['wechat', 'weibo', 'qq'],
     },
   },
   user: {
@@ -134,6 +127,62 @@ export const auth = betterAuth({
       bannedUserMessage:
         'You have been banned from this application. Please contact support if you believe this is an error.',
     }),
+    // 第三方登录插件已禁用，如需启用请取消注释并配置相应环境变量
+    /*
+    // https://www.better-auth.com/docs/plugins/generic-oauth
+    // 国内社交登录插件配置
+    genericOAuth({
+      config: [
+        // 微信登录配置
+        {
+          providerId: 'wechat',
+          clientId: process.env.WECHAT_OAUTH_APP_ID || '',
+          clientSecret: process.env.WECHAT_OAUTH_APP_SECRET || '',
+          authorizationUrl: 'https://open.weixin.qq.com/connect/qrconnect',
+          tokenUrl: 'https://api.weixin.qq.com/sns/oauth2/access_token',
+          userInfoUrl: 'https://api.weixin.qq.com/sns/userinfo',
+          scopes: ['snsapi_login'],
+          mapProfileToUser: (profile: any) => ({
+            name: profile.nickname || '微信用户',
+            image: profile.headimgurl || '',
+            // 微信不提供邮箱，使用openid生成唯一标识
+            email: `${profile.openid}@wechat.placeholder`,
+          }),
+        },
+        // 微博登录配置
+        {
+          providerId: 'weibo',
+          clientId: process.env.WEIBO_APP_KEY || '',
+          clientSecret: process.env.WEIBO_APP_SECRET || '',
+          authorizationUrl: 'https://api.weibo.com/oauth2/authorize',
+          tokenUrl: 'https://api.weibo.com/oauth2/access_token',
+          userInfoUrl: 'https://api.weibo.com/2/users/show.json',
+          scopes: ['email'],
+          mapProfileToUser: (profile: any) => ({
+            name: profile.screen_name || profile.name || '微博用户',
+            image: profile.avatar_large || profile.profile_image_url || '',
+            email: profile.email || `${profile.id}@weibo.placeholder`,
+          }),
+        },
+        // QQ登录配置
+        {
+          providerId: 'qq',
+          clientId: process.env.QQ_APP_ID || '',
+          clientSecret: process.env.QQ_APP_SECRET || '',
+          authorizationUrl: 'https://graph.qq.com/oauth2.0/authorize',
+          tokenUrl: 'https://graph.qq.com/oauth2.0/token',
+          userInfoUrl: 'https://graph.qq.com/user/get_user_info',
+          scopes: ['get_user_info'],
+          mapProfileToUser: (profile: any) => ({
+            name: profile.nickname || 'QQ用户',
+            image: profile.figureurl_qq_2 || profile.figureurl_qq_1 || '',
+            // QQ不直接提供邮箱，使用openid生成唯一标识
+            email: `${profile.openid}@qq.placeholder`,
+          }),
+        },
+      ].filter((config) => config.clientId && config.clientSecret), // 只添加已配置的提供商
+    }),
+    */
   ],
   onAPIError: {
     // https://www.better-auth.com/docs/reference/options#onapierror

@@ -29,7 +29,7 @@ interface CheckoutButtonProps {
 /**
  * Checkout Button
  *
- * This client component creates a Stripe checkout session and redirects to it
+ * This client component creates a payment checkout session and redirects to it
  * It's used to initiate the checkout process for a specific plan and price.
  *
  * NOTICE: Login is required when using this button.
@@ -52,41 +52,6 @@ export function CheckoutButton({
       setIsLoading(true);
 
       const mergedMetadata = metadata ? { ...metadata } : {};
-
-      // add promotekit_referral to metadata if enabled promotekit affiliate
-      if (websiteConfig.features.enablePromotekitAffiliate) {
-        const promotekitReferral =
-          typeof window !== 'undefined'
-            ? (window as any).promotekit_referral
-            : undefined;
-        if (promotekitReferral) {
-          console.log(
-            'create checkout button, promotekitReferral:',
-            promotekitReferral
-          );
-          mergedMetadata.promotekit_referral = promotekitReferral;
-        }
-      }
-
-      // add affonso_referral to metadata if enabled affonso affiliate
-      if (websiteConfig.features.enableAffonsoAffiliate) {
-        const affonsoReferral =
-          typeof document !== 'undefined'
-            ? (() => {
-                const match = document.cookie.match(
-                  /(?:^|; )affonso_referral=([^;]*)/
-                );
-                return match ? decodeURIComponent(match[1]) : null;
-              })()
-            : null;
-        if (affonsoReferral) {
-          console.log(
-            'create checkout button, affonsoReferral:',
-            affonsoReferral
-          );
-          mergedMetadata.affonso_referral = affonsoReferral;
-        }
-      }
 
       // Create checkout session using server action
       const result = await createCheckoutAction({

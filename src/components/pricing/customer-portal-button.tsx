@@ -27,7 +27,7 @@ interface CustomerPortalButtonProps {
 /**
  * Customer Portal Button
  *
- * This client component opens the Stripe customer portal
+ * This client component opens the payment provider customer portal
  * It's used to let customers manage their billing, subscriptions, and payment methods
  *
  * NOTICE: Login is required when using this button.

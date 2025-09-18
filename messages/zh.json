@@ -1,8 +1,8 @@
 {
   "Metadata": {
-    "name": "MkSaaS Demo",
-    "title": "MkSaaS - 最好的 AI SaaS 模板",
-    "description": "MkSaaS 是构建 AI SaaS 的最佳模板，使用 MkSaaS 可以在几天内轻松构建您的 AI SaaS，简单且毫不费力。"
+    "name": "Z-Tools",
+    "title": "Z-Tools - 您的AI工具箱",
+    "description": "Z-Tools是您的全面AI工具箱。发现强大的AI工具用于写作、图像生成、聊天、视频、音频等。使用前沿的AI技术提升您的生产力。"
   },
   "Common": {
     "login": "登录",
@@ -142,13 +142,13 @@
     "backToHome": "返回首页"
   },
   "AboutPage": {
-    "title": "关于我们",
-    "description": "MkSaaS 是一个使用最先进的技术栈构建的 AI SaaS 模板，它可以帮助你更快更好地构建你的 SaaS。如果你有任何问题，欢迎联系我。",
-    "authorName": "MkSaaS",
-    "authorBio": "最好的 AI SaaS 模板",
-    "introduction": "👋 你好，这里是 MkSaaS，一个使用最先进的技术栈构建的 AI SaaS 模板，它可以帮助你更快更好地构建你的 SaaS。如果你有任何问题，欢迎联系我。",
-    "talkWithMe": "联系我",
-    "followMe": "关注我"
+    "title": "关于Z-Tools",
+    "description": "Z-Tools是您的全面AI工具箱，提供访问前沿AI工具的途径，增强生产力和创造力。我们的使命是使AI技术民主化，让每个人都能使用。",
+    "authorName": "Z-Tools团队",
+    "authorBio": "AI创新专家",
+    "introduction": "👋 欢迎来到Z-Tools！我们热衷于让每个人都能使用AI技术。我们的全面工具箱提供您在工作和创意项目中利用人工智能力量所需的一切。",
+    "talkWithMe": "联系我们",
+    "followMe": "关注我们"
   },
   "ChangelogPage": {
     "title": "更新日志",
@@ -213,8 +213,9 @@
       "signIn": "登录",
       "signUpHint": "没有账号？注册",
       "forgotPassword": "忘记密码？",
-      "signInWithGoogle": "使用 Google 登录",
-      "signInWithGitHub": "使用 GitHub 登录",
+      "signInWithWechat": "微信登录",
+      "signInWithWeibo": "微博登录",
+      "signInWithQQ": "QQ登录",
       "showPassword": "显示密码",
       "hidePassword": "隐藏密码",
       "or": "或以社媒账号登录",
@@ -229,6 +230,7 @@
       "name": "姓名",
       "email": "邮箱",
       "password": "密码",
+      "confirmPassword": "确认密码",
       "signUp": "注册",
       "signInHint": "已经有账号？登录",
       "checkEmail": "请检查您的邮箱",
@@ -237,6 +239,9 @@
       "nameRequired": "请输入姓名",
       "emailRequired": "请输入邮箱",
       "passwordRequired": "请输入密码",
+      "passwordMinLength": "密码至少需要6个字符",
+      "confirmPasswordRequired": "请确认密码",
+      "passwordMismatch": "两次输入的密码不一致",
       "captchaInvalid": "验证码验证失败",
       "captchaError": "验证码验证出错"
     },
@@ -291,7 +296,7 @@
     "previousPage": "上一页",
     "nextPage": "下一页",
     "chooseLanguage": "选择语言",
-    "title": "MkSaaS文档",
+    "title": "Z-Tools文档",
     "homepage": "首页",
     "blog": "博客"
   },
@@ -313,24 +318,24 @@
         "title": "AI 工具",
         "items": {
           "text": {
-            "title": "AI 文本",
-            "description": "展示如何使用 AI 生成精彩文本"
+            "title": "AI 写作",
+            "description": "内容创作、文案写作和文本生成工具"
           },
           "image": {
             "title": "AI 图像",
-            "description": "展示如何使用 AI 生成精美图像"
+            "description": "图像生成、编辑和视觉内容创作"
           },
           "chat": {
             "title": "AI 聊天",
-            "description": "展示如何使用 AI 与客户聊天"
+            "description": "对话AI和智能聊天机器人工具"
           },
           "video": {
             "title": "AI 视频",
-            "description": "展示如何使用 AI 生成惊人视频"
+            "description": "视频生成、编辑和增强工具"
           },
           "audio": {
             "title": "AI 音频",
-            "description": "展示如何使用 AI 生成动听音频"
+            "description": "音频处理、生成和语音工具"
           }
         }
       },
@@ -432,7 +437,7 @@
       }
     },
     "footer": {
-      "tagline": "使用 MkSaaS 在几天内轻松构建您的 AI SaaS",
+      "tagline": "您的全面AI工具箱，增强生产力",
       "product": {
         "title": "产品",
         "items": {
@@ -574,7 +579,7 @@
         },
         "CustomerPortalButton": {
           "loading": "加载中...",
-          "createCustomerPortalFailed": "打开Stripe客户界面失败"
+          "createCustomerPortalFailed": "打开支付客户界面失败"
         },
         "price": "价格：",
         "periodStartDate": "周期开始日期：",
@@ -621,7 +626,19 @@
           "purchaseFailed": "购买积分失败",
           "checkoutFailed": "创建支付会话失败",
           "loading": "加载中...",
-          "pay": "支付"
+          "pay": "支付",
+          "paymentMethods": {
+            "alipay": "支付宝支付",
+            "wechat": "微信支付",
+            "selectMethod": "请选择支付方式"
+          },
+          "paymentStatus": {
+            "pending": "待支付",
+            "processing": "支付中",
+            "completed": "支付完成",
+            "failed": "支付失败",
+            "cancelled": "已取消"
+          }
         },
         "transactions": {
           "title": "积分记录",
@@ -748,116 +765,116 @@
     }
   },
   "HomePage": {
-    "title": "MkSaaS",
-    "description": "使用 MkSaaS 在几天内轻松构建您的 AI SaaS 产品",
+    "title": "Z-Tools",
+    "description": "您的AI工具箱 - 发现强大的AI工具提升您的生产力",
     "hero": {
-      "title": "使用 MkSaaS 轻松构建您的 AI SaaS 产品",
-      "description": "MkSaaS 是构建 AI SaaS 的最佳模板，内置 AI、身份验证、全球支付、博客、文档、邮件订阅、SEO、多彩主题、丰富组件等。",
-      "introduction": "介绍 MkSaaS 模板",
-      "primary": "开始使用",
-      "secondary": "查看演示"
+      "title": "您的万能AI工具箱",
+      "description": "发现最全面的AI工具集合，一站式服务。从写作和图像生成到视频创作和音频处理 - 为您的需求找到完美的AI解决方案。",
+      "introduction": "欢迎来到Z-Tools",
+      "primary": "探索AI工具",
+      "secondary": "试用演示"
     },
     "logocloud": {
-      "title": "您最爱公司都是我们的合作伙伴"
+      "title": "由领先的AI技术驱动"
     },
     "integration": {
-      "title": "集成",
-      "subtitle": "与您最喜欢的工具集成",
-      "description": "无缝连接流行的平台和服务，以增强您的工作流程。",
+      "title": "AI工具分类",
+      "subtitle": "探索我们全面的AI工具集合",
+      "description": "在一个便捷的平台上访问多个类别的前沿AI工具。",
       "learnMore": "了解更多",
       "items": {
         "item-1": {
-          "title": "Google Gemini",
-          "description": "这里是Google Gemini的描述，详细介绍Google Gemini的功能和优势。"
+          "title": "AI写作",
+          "description": "由最先进的语言模型驱动的高级文本生成、内容创作、文案写作和写作辅助工具。"
         },
         "item-2": {
-          "title": "Replit",
-          "description": "这里是Replit的描述，详细介绍Replit的功能和优势。"
+          "title": "AI图像生成",
+          "description": "使用强大的图像生成和编辑AI工具创建令人惊叹的视觉效果、艺术作品、徽标和图形。"
         },
         "item-3": {
-          "title": "MagicUI",
-          "description": "这里是MagicUI的描述，详细介绍MagicUI的功能和优势。"
+          "title": "AI聊天和助手",
+          "description": "用于客户支持和生产力的智能对话AI、聊天机器人和虚拟助手。"
         },
         "item-4": {
-          "title": "VSCodium",
-          "description": "这里是VSCodium的描述，详细介绍VSCodium的功能和优势。"
+          "title": "AI视频创作",
+          "description": "使用AI驱动的工具生成、编辑和增强视频，用于内容创作和营销。"
         },
         "item-5": {
-          "title": "MediaWiki",
-          "description": "这里是MediaWiki的描述，详细介绍MediaWiki的功能和优势。"
+          "title": "AI音频处理",
+          "description": "文本转语音、音乐生成、语音克隆和音频增强工具，满足您的所有音频需求。"
         },
         "item-6": {
-          "title": "Google PaLM",
-          "description": "这里是Google PaLM的描述，详细介绍Google PaLM的功能和优势。"
+          "title": "AI数据分析",
+          "description": "强大的数据处理、分析和可视化工具，从您的数据中提取洞察。"
         }
       }
     },
     "integration2": {
-      "title": "与您最喜欢的工具集成",
-      "description": "无缝连接流行的平台和服务，以增强您的工作流程。",
+      "title": "您需要的一切都在一个AI工具箱中",
+      "description": "无需在平台间切换即可访问最先进的AI工具。使用我们的集成解决方案简化您的工作流程。",
       "primaryButton": "开始使用",
-      "secondaryButton": "查看演示"
+      "secondaryButton": "查看所有工具"
     },
     "features": {
-      "title": "功能",
-      "subtitle": "您的 SaaS 产品功能",
-      "description": "请在这里介绍您的 SaaS 产品的特色功能的信息",
+      "title": "为什么选择Z-Tools",
+      "subtitle": "专业人士的终极AI工具箱",
+      "description": "发现为什么成千上万的用户信任Z-Tools满足他们的AI需求",
       "items": {
         "item-1": {
-          "title": "产品特色功能一",
-          "description": "请在这里详细描述您的产品特色功能一，尽可能详细，使其更吸引用户，提高落地页的转化率"
+          "title": "全面的工具集合",
+          "description": "在一个平台上访问100+种AI工具，涵盖写作、图像生成、视频创作、音频处理和数据分析。"
         },
         "item-2": {
-          "title": "产品特色功能二",
-          "description": "请在这里详细描述您的产品特色功能二，尽可能详细，使其更吸引用户，提高落地页的转化率"
+          "title": "最新AI技术",
+          "description": "始终领先于前沿AI模型，包括GPT-4、DALL-E、Midjourney和其他最先进的技术。"
         },
         "item-3": {
-          "title": "产品特色功能三",
-          "description": "请在这里详细描述您的产品特色功能三，尽可能详细，使其更吸引用户，提高落地页的转化率"
+          "title": "用户友好界面",
+          "description": "直观的设计让每个人都能使用高级AI，从初学者到专业人士，无需技术专业知识。"
         },
         "item-4": {
-          "title": "产品特色功能四",
-          "description": "请在这里详细描述您的产品特色功能四，尽可能详细，使其更吸引用户，提高落地页的转化率"
+          "title": "安全可靠",
+          "description": "企业级安全、99.9%的正常运行时间和可靠的性能确保您的项目始终受到保护和可访问。"
         }
       }
     },
     "features2": {
-      "title": "功能2",
-      "subtitle": "您的 SaaS 产品功能",
-      "description": "请在这里介绍您的 SaaS 产品的特色功能的信息",
-      "feature-1": "特色功能特点一",
-      "feature-2": "特色功能特点二",
-      "feature-3": "特色功能特点三",
-      "feature-4": "特色功能特点四"
+      "title": "核心功能",
+      "subtitle": "为AI驱动的生产力而设计的一切",
+      "description": "旨在增强您的AI体验的强大功能",
+      "feature-1": "一键AI工具",
+      "feature-2": "多平台支持",
+      "feature-3": "实时协作",
+      "feature-4": "API集成"
     },
     "features3": {
-      "title": "功能3",
-      "subtitle": "您的 SaaS 产品功能",
-      "description": "请在这里介绍您的 SaaS 产品的特色功能的信息",
+      "title": "高级功能",
+      "subtitle": "专业级AI工具触手可及",
+      "description": "使用我们的高级功能集释放AI的全部潜力",
       "items": {
         "item-1": {
-          "title": "产品特色功能一",
-          "description": "请在这里详细描述您的产品特色功能一，尽可能详细，使其更吸引用户"
+          "title": "批量处理",
+          "description": "同时处理多个文件和请求，节省时间并提高生产力"
         },
         "item-2": {
-          "title": "产品特色功能二",
-          "description": "请在这里详细描述您的产品特色功能二，尽可能详细，使其更吸引用户"
+          "title": "自定义模板",
+          "description": "为您最常见的AI任务和工作流程创建和保存自定义模板"
         },
         "item-3": {
-          "title": "产品特色功能三",
-          "description": "请在这里详细描述您的产品特色功能三，尽可能详细，使其更吸引用户"
+          "title": "高级分析",
+          "description": "跟踪使用情况，监控性能，并获得关于AI工具利用率的洞察"
         },
         "item-4": {
-          "title": "产品特色功能四",
-          "description": "请在这里详细描述您的产品特色功能四，尽可能详细，使其更吸引用户"
+          "title": "团队协作",
+          "description": "共享项目，实时协作，并管理团队对AI工具的访问"
         },
         "item-5": {
-          "title": "产品特色功能五",
-          "description": "请在这里详细描述您的产品特色功能五，尽可能详细，使其更吸引用户"
+          "title": "API访问",
+          "description": "通过我们全面的API将Z-Tools集成到您现有的工作流程中"
         },
         "item-6": {
-          "title": "产品特色功能六",
-          "description": "请在这里详细描述您的产品特色功能六，尽可能详细，使其更吸引用户"
+          "title": "优先支持",
+          "description": "随时获得我们AI专家的快速、专业帮助"
         }
       }
     },
@@ -868,129 +885,133 @@
     },
     "faqs": {
       "title": "常见问题",
-      "subtitle": "如果您有任何问题，请随时联系我们",
+      "subtitle": "关于Z-Tools的一切您需要了解的",
       "items": {
         "item-1": {
-          "question": "你们提供免费试用吗？",
-          "answer": "是的，我们提供7天的免费试用。"
+          "question": "Z-Tools提供哪些类型的AI工具？",
+          "answer": "Z-Tools提供100+种AI工具，涵盖写作、图像生成、视频创作、音频处理、数据分析、聊天机器人等。随着AI技术的发展，我们持续添加新工具。"
         },
         "item-2": {
-          "question": "如何取消我的订阅？",
-          "answer": "您可以通过访问账单页面取消您的订阅。"
+          "question": "我需要技术知识才能使用Z-Tools吗？",
+          "answer": "不需要技术知识！Z-Tools专为所有人设计，从完全的初学者到AI专家。我们直观的界面让每个用户都能使用高级AI。"
         },
         "item-3": {
-          "question": "我可以更改我的计划吗？",
-          "answer": "是的，您可以随时通过访问账单页面更改您的计划。"
+          "question": "定价是如何运作的？",
+          "answer": "我们提供灵活的定价计划，包括免费版本供您开始使用。您可以根据需要选择月付、年付或按使用量付费选项。"
         },
         "item-4": {
-          "question": "你们的退款政策是什么？",
-          "answer": "是的，我们提供30天的退款保证。"
+          "question": "我可以将Z-Tools与现有工作流程集成吗？",
+          "answer": "当然可以！Z-Tools提供全面的API访问、浏览器扩展和与流行平台的集成，无缝融入您现有的工作流程。"
         },
         "item-5": {
-          "question": "找不到您想问的问题？",
-          "answer": "请联系我们的客户支持团队，邮箱地址：support@mksaas.com"
+          "question": "使用Z-Tools时我的数据安全吗？",
+          "answer": "绝对安全。我们使用企业级安全措施，加密传输和静态数据，绝不与第三方共享您的数据。您的隐私是我们的优先考虑。"
+        },
+        "item-6": {
+          "question": "我可以在承诺付费计划之前试用Z-Tools吗？",
+          "answer": "可以！我们提供慷慨的免费版本，可访问许多工具，另外还有14天的高级功能免费试用。开始使用无需信用卡。"
         }
       }
     },
     "testimonials": {
-      "title": "客户评价",
-      "subtitle": "我们的客户对我们的评价",
+      "title": "用户评价",
+      "subtitle": "真实用户的真实反馈",
       "items": {
         "item-1": {
-          "name": "Jonathan Yombo",
-          "role": "软件工程师",
-          "image": "https://randomuser.me/api/portraits/men/1.jpg",
-          "quote": "MkSaaS 非常出色且实用，无需费心，一个真正的金矿。"
+          "name": "陈莎拉",
+          "role": "内容创作者",
+          "image": "https://randomuser.me/api/portraits/women/1.jpg",
+          "quote": "Z-Tools彻底改变了我的内容创作工作流程。AI写作工具帮我生成想法并起草内容，速度比以前快了10倍。"
         },
         "item-2": {
-          "name": "Yves Kalume",
-          "role": "Android GDE",
-          "image": "https://randomuser.me/api/portraits/men/6.jpg",
-          "quote": "没有网页设计经验，我只需几分钟就可以用 Tailwindcss 重新设计我的整个网站，感谢 MkSaaS。"
+          "name": "马库斯·约翰逊",
+          "role": "数字营销师",
+          "image": "https://randomuser.me/api/portraits/men/2.jpg",
+          "quote": "图像生成工具太棒了。我可以创建专业的营销视觉效果而无需聘请设计师。这为我的代理商节省了数千美元。"
         },
         "item-3": {
-          "name": "Yucel Faruksahan",
-          "role": "Tailkits 创建者",
-          "image": "https://randomuser.me/api/portraits/men/7.jpg",
-          "quote": "MkSaaS 模板做得很好，这是我见过最好的 SaaS 模板，没有之一 :)"
+          "name": "艾米莉·罗德里格斯",
+          "role": "小企业主",
+          "image": "https://randomuser.me/api/portraits/women/3.jpg",
+          "quote": "作为一名独立企业家，Z-Tools让我能够访问我个人无法负担的AI功能。就像拥有一个完整的AI团队在我指尖。"
         },
         "item-4": {
-          "name": "Anonymous author",
-          "role": "产品经理",
-          "image": "https://randomuser.me/api/portraits/men/8.jpg",
-          "quote": "我不熟悉 Tailwind，我想自己做一些页面，我在网上搜索了很多英雄页面和区块。然而，大多数都没有给我一个清晰的想法，或者需要一些 HTML/CSS 编码背景来从原始文件中做一些更改，或者太贵了。我下载了其中一个 MkSaaS 模板，它非常容易理解，你可以在开始时修改代码/区块以完美地适应你的页面目的。"
+          "name": "大卫·金",
+          "role": "软件开发者",
+          "image": "https://randomuser.me/api/portraits/men/4.jpg",
+          "quote": "API集成非常流畅。我已经将Z-Tools构建到我们的开发工作流程中，它大大提高了我们的生产力。"
         },
         "item-5": {
-          "name": "Shekinah Tshiokufila",
-          "role": "高级软件工程师",
-          "image": "https://randomuser.me/api/portraits/men/4.jpg",
-          "quote": "MkSaaS 正在重新定义网页设计标准，这些区块为那些喜欢美丽但可能缺乏时间实现它的人提供了简单且高效的方式。我只能推荐这个不可思议的奇迹。"
+          "name": "丽莎·汤普森",
+          "role": "视频制作人",
+          "image": "https://randomuser.me/api/portraits/women/5.jpg",
+          "quote": "AI视频工具改变了游戏规则。我现在可以在几分钟内制作高质量的视频内容，而不是几小时。我的客户对周转时间感到惊讶。"
         },
         "item-6": {
-          "name": "Oketa Fred",
-          "role": "全栈开发工程师",
-          "image": "https://randomuser.me/api/portraits/men/2.jpg",
-          "quote": "我绝对喜欢 MkSaaS！这些组件区块设计精美且易于使用，使创建一个出色的网站变得轻而易举。"
+          "name": "詹姆斯·朴",
+          "role": "数据分析师",
+          "image": "https://randomuser.me/api/portraits/men/6.jpg",
+          "quote": "数据分析工具改变了我处理复杂数据集的方式。过去需要几天的工作现在只需几小时，而且洞察非常准确。"
         },
         "item-7": {
-          "name": "Zeki",
-          "role": "ChatExtend 创始人",
-          "image": "https://randomuser.me/api/portraits/men/5.jpg",
-          "quote": "使用 MkSaaS 就像解锁了一个秘密的设计超能力。它是简单性和多功能性的完美融合，使我们能够创建既令人惊叹又用户友好的界面。"
+          "name": "玛丽亚·加西亚",
+          "role": "营销经理",
+          "image": "https://randomuser.me/api/portraits/women/7.jpg",
+          "quote": "Z-Tools已经成为我们所有营销内容创作的首选平台。AI写作工具帮我们创建引人注目的文案，图像生成为我们节省了数千设计费用。"
         },
         "item-8": {
-          "name": "Joseph Kitheka",
-          "role": "全栈开发工程师",
-          "image": "https://randomuser.me/api/portraits/men/9.jpg",
-          "quote": "MkSaaS 改变了我的网页开发方式。他们的 UI 组件、区块和模板极大地加速了我的工作流程。定制每个方面的灵活性使我能够创建独特的用户体验。MkSaaS 是现代网页开发的游戏规则改变者！"
+          "name": "罗伯特·陈",
+          "role": "自由设计师",
+          "image": "https://randomuser.me/api/portraits/men/8.jpg",
+          "quote": "作为自由职业者，Z-Tools让我能够访问我个人无法负担的专业级AI工具。就像拥有一个完整的创意团队供我使用。"
         },
         "item-9": {
-          "name": "Khatab Wedaa",
-          "role": "MerakiUI 创建者",
-          "image": "https://randomuser.me/api/portraits/men/10.jpg",
-          "quote": "MkSaaS 是一个优雅、干净且响应式的 SaaS 模板，它非常有助于快速开始您的项目。"
+          "name": "阿曼达·赖特",
+          "role": "播客主持人",
+          "image": "https://randomuser.me/api/portraits/women/9.jpg",
+          "quote": "AI音频工具彻底改变了我的播客制作。从语音增强到自动转录，Z-Tools无缝处理一切。"
         },
         "item-10": {
-          "name": "Rodrigo Aguilar",
-          "role": "TailwindAwesome 创建者",
-          "image": "https://randomuser.me/api/portraits/men/11.jpg",
-          "quote": "我爱 MkSaaS ❤️。这些组件区块结构良好，易于使用，设计精美。它使创建一个出色的网站变得非常容易。"
+          "name": "迈克尔·特纳",
+          "role": "在线学习开发者",
+          "image": "https://randomuser.me/api/portraits/men/10.jpg",
+          "quote": "创建教育内容从未如此简单。Z-Tools的AI视频和文本生成功能帮我大规模制作引人入胜的学习材料。"
         },
         "item-11": {
-          "name": "Eric Ampire",
-          "role": "Google 开发者专家",
-          "image": "https://randomuser.me/api/portraits/men/12.jpg",
-          "quote": "MkSaaS 模板是任何想要创建一个美丽且功能齐全的网站但没有网页设计经验的人的完美解决方案。这些模板易于使用，可定制，并且响应迅速。我强烈推荐 MkSaaS 模板给任何想要创建网站的人。"
+          "name": "索菲·洛朗",
+          "role": "社交媒体策略师",
+          "image": "https://randomuser.me/api/portraits/women/11.jpg",
+          "quote": "Z-Tools是社交媒体管理的游戏规则改变者。从生成引人入胜的标题到创建令人惊叹的视觉效果，它简化了我们整个内容工作流程。"
         },
         "item-12": {
-          "name": "Roland Tubonge",
-          "role": "软件工程师",
-          "image": "https://randomuser.me/api/portraits/men/13.jpg",
-          "quote": "MkSaaS 设计得如此出色，即使没有网页设计经验，您也可以创造奇迹。让自己被吸引！"
+          "name": "丹尼尔·罗德里格斯",
+          "role": "创业公司创始人",
+          "image": "https://randomuser.me/api/portraits/men/12.jpg",
+          "quote": "经营初创公司意味着要身兼数职。Z-Tools通过为我们提供企业级AI功能，让我们的小团队能够与大公司竞争。"
         }
       }
     },
     "stats": {
-      "title": "统计",
-      "subtitle": "MkSaaS 相关的数字",
-      "description": "MkSaaS 可让您在几天内轻松构建您的 AI SaaS",
+      "title": "专业人士的信赖之选",
+      "subtitle": "Z-Tools的数据表现",
+      "description": "加入成千上万信任Z-Tools满足AI需求的满意用户",
       "items": {
         "item-1": {
-          "title": "GitHub 上的星星"
+          "title": "活跃用户"
         },
         "item-2": {
-          "title": "使用 MkSaaS 的活跃用户"
+          "title": "可用AI工具"
         },
         "item-3": {
-          "title": "使用 MkSaaS 启动的应用"
+          "title": "完成的任务"
         }
       }
     },
     "calltoaction": {
-      "title": "开始构建",
-      "description": "MkSaaS 可让您在几天内轻松构建您的 AI SaaS",
-      "primaryButton": "开始使用",
-      "secondaryButton": "查看演示"
+      "title": "准备好提升您的生产力了吗？",
+      "description": "加入成千上万使用Z-Tools在日常工作中释放AI力量的专业人士。",
+      "primaryButton": "免费开始使用",
+      "secondaryButton": "查看定价"
     }
   },
   "AITextPage": {
@@ -1044,18 +1065,18 @@
   },
   "AIImagePage": {
     "title": "AI 图片",
-    "description": "MkSaaS 让您在几天内轻松构建您的 AI SaaS，简单且毫不费力"
+    "description": "Z-Tools 让您在几天内轻松构建您的 AI SaaS，简单且毫不费力"
   },
   "AIChatPage": {
     "title": "AI 聊天",
-    "description": "MkSaaS 让您在几天内轻松构建您的 AI SaaS，简单且毫不费力"
+    "description": "Z-Tools 让您在几天内轻松构建您的 AI SaaS，简单且毫不费力"
   },
   "AIVideoPage": {
     "title": "AI 视频",
-    "description": "MkSaaS 让您在几天内轻松构建您的 AI SaaS，简单且毫不费力"
+    "description": "Z-Tools 让您在几天内轻松构建您的 AI SaaS，简单且毫不费力"
   },
   "AIAudioPage": {
     "title": "AI 音频",
-    "description": "MkSaaS 让您在几天内轻松构建您的 AI SaaS，简单且毫不费力"
+    "description": "Z-Tools 让您在几天内轻松构建您的 AI SaaS，简单且毫不费力"
   }
 }

@@ -1,5 +1,6 @@
 import { websiteConfig } from '@/config/website';
-import { StripeProvider } from './provider/stripe';
+import { AlipayProvider } from './provider/alipay';
+import { WechatPayProvider } from './provider/wechat';
 import type {
   CheckoutResult,
   CreateCheckoutParams,
@@ -34,12 +35,17 @@ export const getPaymentProvider = (): PaymentProvider => {
  */
 export const initializePaymentProvider = (): PaymentProvider => {
   if (!paymentProvider) {
-    if (websiteConfig.payment.provider === 'stripe') {
-      paymentProvider = new StripeProvider();
-    } else {
-      throw new Error(
-        `Unsupported payment provider: ${websiteConfig.payment.provider}`
-      );
+    const provider = websiteConfig.payment.provider;
+
+    switch (provider) {
+      case 'alipay':
+        paymentProvider = new AlipayProvider();
+        break;
+      case 'wechat':
+        paymentProvider = new WechatPayProvider();
+        break;
+      default:
+        throw new Error(`不支持的支付提供商: ${provider}`);
     }
   }
   return paymentProvider;

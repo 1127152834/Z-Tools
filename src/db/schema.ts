@@ -117,3 +117,44 @@ export const creditTransaction = pgTable("credit_transaction", {
 	creditTransactionUserIdIdx: index("credit_transaction_user_id_idx").on(table.userId),
 	creditTransactionTypeIdx: index("credit_transaction_type_idx").on(table.type),
 }));
+
+// 客服聊天会话表
+export const customerSupportSession = pgTable("customer_support_session", {
+	id: text("id").primaryKey(),
+	userId: text("user_id").references(() => user.id, { onDelete: 'cascade' }),
+	guestId: text("guest_id"), // 用于未登录用户
+	guestEmail: text("guest_email"), // 游客邮箱
+	guestName: text("guest_name"), // 游客姓名
+	status: text("status").notNull().default("open"), // open, closed, resolved
+	subject: text("subject"), // 会话主题
+	priority: text("priority").default("normal"), // low, normal, high, urgent
+	assignedTo: text("assigned_to").references(() => user.id), // 分配给的客服
+	lastActivityAt: timestamp("last_activity_at").notNull().defaultNow(),
+	createdAt: timestamp("created_at").notNull().defaultNow(),
+	updatedAt: timestamp("updated_at").notNull().defaultNow(),
+}, (table) => ({
+	customerSupportSessionUserIdIdx: index("customer_support_session_user_id_idx").on(table.userId),
+	customerSupportSessionGuestIdIdx: index("customer_support_session_guest_id_idx").on(table.guestId),
+	customerSupportSessionStatusIdx: index("customer_support_session_status_idx").on(table.status),
+	customerSupportSessionAssignedToIdx: index("customer_support_session_assigned_to_idx").on(table.assignedTo),
+}));
+
+// 客服聊天消息表
+export const customerSupportMessage = pgTable("customer_support_message", {
+	id: text("id").primaryKey(),
+	sessionId: text("session_id").notNull().references(() => customerSupportSession.id, { onDelete: 'cascade' }),
+	senderId: text("sender_id").references(() => user.id, { onDelete: 'set null' }),
+	senderType: text("sender_type").notNull(), // user, support, system
+	senderName: text("sender_name"), // 发送者姓名（用于游客）
+	content: text("content").notNull(),
+	messageType: text("message_type").default("text"), // text, image, file, system
+	attachmentUrl: text("attachment_url"), // 附件URL
+	isRead: boolean("is_read").default(false),
+	readAt: timestamp("read_at"),
+	createdAt: timestamp("created_at").notNull().defaultNow(),
+	updatedAt: timestamp("updated_at").notNull().defaultNow(),
+}, (table) => ({
+	customerSupportMessageSessionIdIdx: index("customer_support_message_session_id_idx").on(table.sessionId),
+	customerSupportMessageSenderIdIdx: index("customer_support_message_sender_id_idx").on(table.senderId),
+	customerSupportMessageCreatedAtIdx: index("customer_support_message_created_at_idx").on(table.createdAt),
+}));

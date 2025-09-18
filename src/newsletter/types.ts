@@ -10,6 +10,10 @@ export interface CheckSubscribeStatusParams {
   email: string;
 }
 
+// Type aliases for backwards compatibility
+export type SubscribeParams = SubscribeNewsletterParams;
+export type UnsubscribeParams = UnsubscribeNewsletterParams;
+
 export type SubscribeNewsletterHandler = (
   params: SubscribeNewsletterParams
 ) => Promise<boolean>;

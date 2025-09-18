@@ -1,8 +1,8 @@
 import { HeaderSection } from '@/components/layout/header-section';
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 
-export default function StatsSection() {
-  const t = useTranslations('HomePage.stats');
+export default async function StatsSection() {
+  const t = await getTranslations('HomePage.stats');
 
   return (
     <section id="stats" className="px-4 py-16">

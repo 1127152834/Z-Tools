@@ -1,7 +1,7 @@
 /**
  * Send a message to Feishu when a user makes a purchase
- * @param sessionId The Stripe checkout session ID
- * @param customerId The Stripe customer ID
+ * @param sessionId The payment checkout session ID
+ * @param customerId The payment provider customer ID
  * @param userName The username of the customer
  * @param amount The purchase amount in the currency's main unit (e.g., dollars, not cents)
  */
@@ -25,7 +25,7 @@ export async function sendMessageToFeishu(
     const message = {
       msg_type: 'text',
       content: {
-        text: `🎉 New Purchase\nUsername: ${userName}\nAmount: $${amount.toFixed(2)}\nCustomer ID: ${customerId}\nSession ID: ${sessionId}`,
+        text: `🎉 New Purchase\nUsername: ${userName}\nAmount: ¥${amount.toFixed(2)}\nCustomer ID: ${customerId}\nSession ID: ${sessionId}`,
       },
     };
 

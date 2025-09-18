@@ -1,39 +1,42 @@
 import { websiteConfig } from '@/config/website';
 
-interface TurnstileResponse {
-  success: boolean;
-  'error-codes'?: string[];
+interface CustomCaptchaVerifyData {
+  captchaId: string;
+  answer: string;
 }
 
 /**
- * https://developers.cloudflare.com/turnstile/get-started/server-side-validation/
+ * Validate custom captcha
  */
-export async function validateTurnstileToken(token: string) {
-  const turnstileEnabled = websiteConfig.features.enableTurnstileCaptcha;
-  if (!turnstileEnabled) {
-    console.log('validateTurnstileToken, turnstile is disabled');
+export async function validateCaptchaToken(
+  data: CustomCaptchaVerifyData
+): Promise<boolean> {
+  const customCaptchaEnabled = websiteConfig.features.enableCustomCaptcha;
+
+  if (!customCaptchaEnabled) {
+    console.log('validateCaptchaToken, custom captcha is disabled');
     return false;
   }
 
-  if (!process.env.TURNSTILE_SECRET_KEY) {
-    console.error('validateTurnstileToken, TURNSTILE_SECRET_KEY is not set');
-    return false;
-  }
+  try {
+    // 在客户端环境使用相对路径，在服务端环境使用完整URL
+    const isServer = typeof window === 'undefined';
+    const apiUrl = isServer
+      ? `${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3003'}/api/captcha`
+      : '/api/captcha';
 
-  const response = await fetch(
-    'https://challenges.cloudflare.com/turnstile/v0/siteverify',
-    {
+    const response = await fetch(apiUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        secret: process.env.TURNSTILE_SECRET_KEY,
-        response: token,
-      }),
-    }
-  );
+      body: JSON.stringify(data),
+    });
 
-  const data = (await response.json()) as TurnstileResponse;
-  return data.success;
+    const result = await response.json();
+    return result.success;
+  } catch (error) {
+    console.error('validateCaptchaToken error:', error);
+    return false;
+  }
 }

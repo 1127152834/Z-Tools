@@ -61,13 +61,16 @@ export const LoginForm = ({
   // Check if credential login is enabled
   const credentialLoginEnabled = websiteConfig.auth.enableCredentialLogin;
 
-  // turnstile captcha schema
-  const turnstileEnabled = websiteConfig.features.enableTurnstileCaptcha;
-  const captchaSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
-  const captchaConfigured = turnstileEnabled && !!captchaSiteKey;
-  const captchaSchema = captchaConfigured
-    ? z.string().min(1, 'Please complete the captcha')
-    : z.string().optional();
+  // custom captcha schema
+  const customCaptchaEnabled = websiteConfig.features.enableCustomCaptcha;
+  const captchaSchema = customCaptchaEnabled
+    ? z
+        .object({
+          captchaId: z.string(),
+          answer: z.string(),
+        })
+        .optional()
+    : z.any().optional();
 
   const LoginSchema = z.object({
     email: z.email({
@@ -104,7 +107,7 @@ export const LoginForm = ({
 
   const onSubmit = async (values: z.infer<typeof LoginSchema>) => {
     // Validate captcha token if turnstile is enabled and site key is available
-    if (captchaConfigured && values.captchaToken) {
+    if (customCaptchaEnabled && values.captchaToken) {
       setIsPending(true);
       setError('');
       setSuccess('');
@@ -152,7 +155,7 @@ export const LoginForm = ({
           console.error('login, error:', ctx.error);
           setError(`${ctx.error.status}: ${ctx.error.message}`);
           // Reset captcha on login error
-          if (captchaConfigured) {
+          if (customCaptchaEnabled) {
             resetCaptcha();
           }
         },
@@ -251,15 +254,21 @@ export const LoginForm = ({
             </div>
             <FormError message={error || urlError || undefined} />
             <FormSuccess message={success} />
-            {captchaConfigured && (
+            {customCaptchaEnabled && (
               <Captcha
                 ref={captchaRef}
-                onSuccess={(token) => form.setValue('captchaToken', token)}
-                validationError={form.formState.errors.captchaToken?.message}
+                onVerify={(isValid, captchaData) => {
+                  if (isValid && captchaData) {
+                    form.setValue('captchaToken', captchaData);
+                  }
+                }}
+                validationError={
+                  form.formState.errors.captchaToken?.message as string
+                }
               />
             )}
             <Button
-              disabled={isPending || (captchaConfigured && !captchaToken)}
+              disabled={isPending || (customCaptchaEnabled && !captchaToken)}
               size="lg"
               type="submit"
               className="w-full flex items-center justify-center gap-2 cursor-pointer"

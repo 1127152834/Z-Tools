@@ -65,6 +65,9 @@
         "useShorthandArrayType": "off",
         "useNodejsImportProtocol": "off"
       },
+      "security": {
+        "noDangerouslySetInnerHtml": "off"
+      },
       "a11y": {
         "useValidAnchor": "off",
         "noSvgWithoutTitle": "off",

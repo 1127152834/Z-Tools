@@ -21,7 +21,7 @@ export const findPlanByPlanId = (planId: string): PricePlan | undefined => {
 
 /**
  * Find plan by price ID
- * @param priceId Price ID (Stripe price ID)
+ * @param priceId 价格ID (支付提供商价格ID)
  * @returns Plan or undefined if not found
  */
 export const findPlanByPriceId = (priceId: string): PricePlan | undefined => {
@@ -40,7 +40,7 @@ export const findPlanByPriceId = (priceId: string): PricePlan | undefined => {
 /**
  * Find price in a plan by ID
  * @param planId Plan ID
- * @param priceId Price ID (Stripe price ID)
+ * @param priceId 价格ID (支付提供商价格ID)
  * @returns Price or undefined if not found
  */
 export const findPriceInPlan = (

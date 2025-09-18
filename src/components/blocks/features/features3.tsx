@@ -7,14 +7,14 @@ import {
   SparklesIcon,
   ZapIcon,
 } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 
 /**
  * https://nsui.irung.me/features
  * pnpm dlx shadcn@canary add https://nsui.irung.me/r/features-4.json
  */
-export default function Features3Section() {
-  const t = useTranslations('HomePage.features3');
+export default async function Features3Section() {
+  const t = await getTranslations('HomePage.features3');
 
   return (
     <section id="features3" className="px-4 py-16">

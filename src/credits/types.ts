@@ -15,9 +15,9 @@ export enum CREDIT_TRANSACTION_TYPE {
  * Credit package price
  */
 export interface CreditPackagePrice {
-  priceId: string;                   // Stripe price ID (not product id)
-  amount: number;                    // Price amount in currency units (dollars, euros, etc.)
-  currency: string;                  // Currency code (e.g., USD)
+  priceId: string;                   // 支付提供商价格ID (支付宝/微信支付)
+  amount: number;                    // 价格金额 (人民币等)
+  currency: string;                  // 货币代码 (如 CNY)
   allowPromotionCode?: boolean;      // Whether to allow promotion code for this price
 }
 

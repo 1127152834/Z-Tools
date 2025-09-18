@@ -97,7 +97,7 @@ export async function distributeCreditsToAllUsers() {
             priceId: userRecord.priceId,
           });
         }
-        // Monthly subscriptions are handled by Stripe webhooks automatically
+        // Monthly subscriptions are handled by payment provider webhooks automatically
       }
     } else {
       // User has no active subscription - add free monthly credits if enabled

@@ -10,10 +10,10 @@ import {
 import { Button } from '@/components/ui/button';
 import { LocaleLink } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 
-export default function Integration2Section() {
-  const t = useTranslations('HomePage.integration2');
+export default async function Integration2Section() {
+  const t = await getTranslations('HomePage.integration2');
 
   return (
     <section>

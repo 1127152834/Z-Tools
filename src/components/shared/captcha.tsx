@@ -1,64 +1,40 @@
 'use client';
 
+import CustomCaptcha from '@/components/captcha/custom-captcha';
 import { FormMessage } from '@/components/ui/form';
 import { websiteConfig } from '@/config/website';
-import { useLocale } from 'next-intl';
-import { useTheme } from 'next-themes';
-import dynamic from 'next/dynamic';
-import { type ComponentProps, forwardRef } from 'react';
+import { forwardRef } from 'react';
 
-const Turnstile = dynamic(
-  () => import('@marsidev/react-turnstile').then((mod) => mod.Turnstile),
-  {
-    ssr: false,
-  }
-);
-
-type Props = Omit<ComponentProps<typeof Turnstile>, 'siteKey'> & {
+type Props = {
+  onVerify: (
+    isValid: boolean,
+    captchaData?: { captchaId: string; answer: string }
+  ) => void;
   validationError?: string;
+  disabled?: boolean;
+  type?: 'math' | 'text';
 };
 
 /**
- * Captcha component for Cloudflare Turnstile
+ * Captcha component - uses custom captcha system
  */
 export const Captcha = forwardRef<any, Props>(
-  ({ validationError, ...props }, ref) => {
-    const turnstileEnabled = websiteConfig.features.enableTurnstileCaptcha;
-    const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  ({ validationError, onVerify, disabled, type = 'math' }, ref) => {
+    const customCaptchaEnabled = websiteConfig.features.enableCustomCaptcha;
 
-    // If turnstile is disabled in config, don't render anything
-    if (!turnstileEnabled) {
+    if (!customCaptchaEnabled) {
       return null;
     }
-
-    // If turnstile is enabled but site key is missing, show error message
-    if (!siteKey) {
-      console.error('Captcha: NEXT_PUBLIC_TURNSTILE_SITE_KEY is not set');
-      return null;
-    }
-
-    const theme = useTheme();
-    const locale = useLocale();
 
     return (
-      <>
-        <Turnstile
-          ref={ref}
-          options={{
-            size: 'flexible',
-            language: locale,
-            theme: theme.theme === 'dark' ? 'dark' : 'light',
-          }}
-          {...props}
-          siteKey={siteKey}
-        />
-
+      <div>
+        <CustomCaptcha onVerify={onVerify} disabled={disabled} type={type} />
         {validationError && (
           <FormMessage className="text-red-500 mt-2">
             {validationError}
           </FormMessage>
         )}
-      </>
+      </div>
     );
   }
 );

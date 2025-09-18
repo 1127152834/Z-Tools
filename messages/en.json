@@ -1,8 +1,8 @@
 {
   "Metadata": {
-    "name": "MkSaaS Demo",
-    "title": "MkSaaS - The Best AI SaaS Boilerplate",
-    "description": "MkSaaS is the best AI SaaS boilerplate. Make AI SaaS in days, simply and effortlessly"
+    "name": "Z-Tools",
+    "title": "Z-Tools - Your AI Toolbox",
+    "description": "Z-Tools is your comprehensive AI toolbox. Discover powerful AI tools for writing, image generation, chat, video, audio and more. Boost your productivity with cutting-edge AI technology."
   },
   "Common": {
     "login": "Log in",
@@ -142,13 +142,13 @@
     "backToHome": "Back to home"
   },
   "AboutPage": {
-    "title": "About",
-    "description": "This is MkSaaS, an AI SaaS template built with modern technologies, helping you build your SaaS faster and better.",
-    "authorName": "MkSaaS",
-    "authorBio": "AI SaaS Boilerplate",
-    "introduction": "👋 Hi there! This is MkSaaS, an AI SaaS template built with modern technologies, helping you build your SaaS faster and better. If you have any questions, welcome to contact me.",
-    "talkWithMe": "Talk with me",
-    "followMe": "Follow me on X"
+    "title": "About Z-Tools",
+    "description": "Z-Tools is your comprehensive AI toolbox, providing access to cutting-edge AI tools that enhance productivity and creativity. Our mission is to democratize AI technology and make it accessible to everyone.",
+    "authorName": "Z-Tools Team",
+    "authorBio": "AI Innovation Experts",
+    "introduction": "👋 Welcome to Z-Tools! We're passionate about making AI technology accessible to everyone. Our comprehensive toolbox provides everything you need to harness the power of artificial intelligence in your work and creative projects.",
+    "talkWithMe": "Contact Us",
+    "followMe": "Follow Us"
   },
   "ChangelogPage": {
     "title": "Changelog",
@@ -213,8 +213,9 @@
       "signIn": "Sign In",
       "signUpHint": "Don't have an account? Sign up",
       "forgotPassword": "Forgot Password?",
-      "signInWithGoogle": "Sign In with Google",
-      "signInWithGitHub": "Sign In with GitHub",
+      "signInWithWechat": "Sign In with WeChat",
+      "signInWithWeibo": "Sign In with Weibo",
+      "signInWithQQ": "Sign In with QQ",
       "showPassword": "Show password",
       "hidePassword": "Hide password",
       "or": "Or continue with",
@@ -229,6 +230,7 @@
       "name": "Name",
       "email": "Email",
       "password": "Password",
+      "confirmPassword": "Confirm Password",
       "signUp": "Sign Up",
       "signInHint": "Already have an account? Sign in",
       "checkEmail": "Please check your email inbox",
@@ -237,6 +239,9 @@
       "nameRequired": "Please enter your name",
       "emailRequired": "Please enter your email",
       "passwordRequired": "Please enter your password",
+      "passwordMinLength": "Password must be at least 6 characters",
+      "confirmPasswordRequired": "Please confirm your password",
+      "passwordMismatch": "Passwords do not match",
       "captchaInvalid": "Captcha verification failed",
       "captchaError": "Captcha verification error"
     },
@@ -291,7 +296,7 @@
     "previousPage": "Previous",
     "nextPage": "Next",
     "chooseLanguage": "Select language",
-    "title": "MkSaaS Docs",
+    "title": "Z-Tools Docs",
     "homepage": "Homepage",
     "blog": "Blog"
   },
@@ -313,24 +318,24 @@
         "title": "AI Tools",
         "items": {
           "text": {
-            "title": "AI Text",
-            "description": "Show how to use AI to write stunning text"
+            "title": "AI Writing",
+            "description": "Content creation, copywriting, and text generation tools"
           },
           "image": {
             "title": "AI Image",
-            "description": "Show how to use AI to generate beautiful images"
+            "description": "Image generation, editing, and visual content creation"
           },
           "chat": {
             "title": "AI Chat",
-            "description": "Show how to use AI to chat with your customers"
+            "description": "Conversational AI and intelligent chatbot tools"
           },
           "video": {
             "title": "AI Video",
-            "description": "Show how to use AI to generate amazing videos"
+            "description": "Video generation, editing, and enhancement tools"
           },
           "audio": {
             "title": "AI Audio",
-            "description": "Show how to use AI to generate wonderful audio"
+            "description": "Audio processing, generation, and voice tools"
           }
         }
       },
@@ -432,7 +437,7 @@
       }
     },
     "footer": {
-      "tagline": "Make AI SaaS in days, simply and effortlessly",
+      "tagline": "Your comprehensive AI toolbox for enhanced productivity",
       "product": {
         "title": "Product",
         "items": {
@@ -574,7 +579,7 @@
         },
         "CustomerPortalButton": {
           "loading": "Loading...",
-          "createCustomerPortalFailed": "Failed to open Stripe customer portal"
+          "createCustomerPortalFailed": "Failed to open payment customer portal"
         },
         "price": "Price:",
         "periodStartDate": "Period start date:",
@@ -621,7 +626,19 @@
           "purchaseFailed": "Purchase credits failed",
           "checkoutFailed": "Failed to create checkout session",
           "loading": "Loading...",
-          "pay": "Pay"
+          "pay": "Pay",
+          "paymentMethods": {
+            "alipay": "Alipay",
+            "wechat": "WeChat Pay",
+            "selectMethod": "Please select payment method"
+          },
+          "paymentStatus": {
+            "pending": "Pending",
+            "processing": "Processing",
+            "completed": "Completed",
+            "failed": "Failed",
+            "cancelled": "Cancelled"
+          }
         },
         "transactions": {
           "title": "Credit Transactions",
@@ -748,116 +765,116 @@
     }
   },
   "HomePage": {
-    "title": "MkSaaS",
-    "description": "Make AI SaaS in days, simply and effortlessly",
+    "title": "Z-Tools",
+    "description": "Your AI Toolbox - Discover powerful AI tools to boost your productivity",
     "hero": {
-      "title": "Make AI SaaS in days, simply and effortlessly",
-      "description": "The is a demo website built with MkSaaS, a Next.js SaaS boilerplate to help you build your AI SaaS faster and better.",
-      "introduction": "Introducing MkSaaS Boilerplate",
-      "primary": "Get Started",
-      "secondary": "See Demo"
+      "title": "Your AI Toolbox for Everything",
+      "description": "Discover the most comprehensive collection of AI tools in one place. From writing and image generation to video creation and audio processing - find the perfect AI solution for your needs.",
+      "introduction": "Welcome to Z-Tools",
+      "primary": "Explore AI Tools",
+      "secondary": "Try Demo"
     },
     "logocloud": {
-      "title": "Your favorite companies are our partners"
+      "title": "Powered by leading AI technologies"
     },
     "integration": {
-      "title": "Integrations",
-      "subtitle": "Integrate with your favorite tools",
-      "description": "Connect seamlessly with popular platforms and services to enhance your workflow.",
+      "title": "AI Tool Categories",
+      "subtitle": "Explore our comprehensive AI tool collection",
+      "description": "Access cutting-edge AI tools across multiple categories, all in one convenient platform.",
       "learnMore": "Learn More",
       "items": {
         "item-1": {
-          "title": "Google Gemini",
-          "description": "Amet praesentium deserunt ex commodi tempore fuga voluptatem."
+          "title": "AI Writing",
+          "description": "Advanced text generation, content creation, copywriting, and writing assistance tools powered by state-of-the-art language models."
         },
         "item-2": {
-          "title": "Replit",
-          "description": "Amet praesentium deserunt ex commodi tempore fuga voluptatem."
+          "title": "AI Image Generation",
+          "description": "Create stunning visuals, artwork, logos, and graphics with powerful image generation and editing AI tools."
         },
         "item-3": {
-          "title": "MagicUI",
-          "description": "Amet praesentium deserunt ex commodi tempore fuga voluptatem."
+          "title": "AI Chat & Assistants",
+          "description": "Intelligent conversational AI, chatbots, and virtual assistants for customer support and productivity."
         },
         "item-4": {
-          "title": "VSCodium",
-          "description": "Amet praesentium deserunt ex commodi tempore fuga voluptatem."
+          "title": "AI Video Creation",
+          "description": "Generate, edit, and enhance videos with AI-powered tools for content creation and marketing."
         },
         "item-5": {
-          "title": "MediaWiki",
-          "description": "Amet praesentium deserunt ex commodi tempore fuga voluptatem."
+          "title": "AI Audio Processing",
+          "description": "Text-to-speech, music generation, voice cloning, and audio enhancement tools for all your audio needs."
         },
         "item-6": {
-          "title": "Google PaLM",
-          "description": "Amet praesentium deserunt ex commodi tempore fuga voluptatem."
+          "title": "AI Data Analysis",
+          "description": "Powerful data processing, analysis, and visualization tools to extract insights from your data."
         }
       }
     },
     "integration2": {
-      "title": "Integrate with your favorite tools",
-      "description": "Connect seamlessly with popular platforms and services to enhance your workflow.",
+      "title": "Everything you need in one AI toolbox",
+      "description": "Access the most advanced AI tools without switching between platforms. Streamline your workflow with our integrated solution.",
       "primaryButton": "Get Started",
-      "secondaryButton": "See Demo"
+      "secondaryButton": "View All Tools"
     },
     "features": {
-      "title": "Features",
-      "subtitle": "The features of your product",
-      "description": "Write the description of your product here",
+      "title": "Why Choose Z-Tools",
+      "subtitle": "The ultimate AI toolbox for professionals",
+      "description": "Discover why thousands of users trust Z-Tools for their AI needs",
       "items": {
         "item-1": {
-          "title": "Product Feature One",
-          "description": "Please write the detailed description of feature one here, make it as detailed as possible, make it more attractive to users"
+          "title": "Comprehensive Tool Collection",
+          "description": "Access over 100+ AI tools across writing, image generation, video creation, audio processing, and data analysis - all in one platform."
         },
         "item-2": {
-          "title": "Product Feature Two",
-          "description": "Please write the detailed description of feature two here, make it as detailed as possible, make it more attractive to users"
+          "title": "Latest AI Technology",
+          "description": "Always stay ahead with cutting-edge AI models including GPT-4, DALL-E, Midjourney, and other state-of-the-art technologies."
         },
         "item-3": {
-          "title": "Product Feature Three",
-          "description": "Please write the detailed description of feature three here, make it as detailed as possible, make it more attractive to users"
+          "title": "User-Friendly Interface",
+          "description": "Intuitive design makes advanced AI accessible to everyone, from beginners to professionals, with no technical expertise required."
         },
         "item-4": {
-          "title": "Product Feature Four",
-          "description": "Please write the detailed description of feature four here, make it as detailed as possible, make it more attractive to users"
+          "title": "Secure & Reliable",
+          "description": "Enterprise-grade security, 99.9% uptime, and reliable performance ensure your projects are always protected and accessible."
         }
       }
     },
     "features2": {
-      "title": "Features2",
-      "subtitle": "The features of your product",
-      "description": "Write the description of your product here",
-      "feature-1": "Product Feature One",
-      "feature-2": "Product Feature Two",
-      "feature-3": "Product Feature Three",
-      "feature-4": "Product Feature Four"
+      "title": "Key Features",
+      "subtitle": "Everything you need for AI-powered productivity",
+      "description": "Powerful features designed to enhance your AI experience",
+      "feature-1": "One-Click AI Tools",
+      "feature-2": "Multi-Platform Support",
+      "feature-3": "Real-Time Collaboration",
+      "feature-4": "API Integration"
     },
     "features3": {
-      "title": "Features3",
-      "subtitle": "The features of your product",
-      "description": "Write the description of your product here",
+      "title": "Advanced Capabilities",
+      "subtitle": "Professional-grade AI tools at your fingertips",
+      "description": "Unlock the full potential of AI with our advanced feature set",
       "items": {
         "item-1": {
-          "title": "Product Feature One",
-          "description": "Please write the detailed description of feature one here"
+          "title": "Batch Processing",
+          "description": "Process multiple files and requests simultaneously to save time and increase productivity"
         },
         "item-2": {
-          "title": "Product Feature Two",
-          "description": "Please write the detailed description of feature two here"
+          "title": "Custom Templates",
+          "description": "Create and save custom templates for your most common AI tasks and workflows"
         },
         "item-3": {
-          "title": "Product Feature Three",
-          "description": "Please write the detailed description of feature three here"
+          "title": "Advanced Analytics",
+          "description": "Track usage, monitor performance, and get insights into your AI tool utilization"
         },
         "item-4": {
-          "title": "Product Feature Four",
-          "description": "Please write the detailed description of feature four here"
+          "title": "Team Collaboration",
+          "description": "Share projects, collaborate in real-time, and manage team access to AI tools"
         },
         "item-5": {
-          "title": "Product Feature Five",
-          "description": "Please write the detailed description of feature five here"
+          "title": "API Access",
+          "description": "Integrate Z-Tools into your existing workflows with our comprehensive API"
         },
         "item-6": {
-          "title": "Product Feature Six",
-          "description": "Please write the detailed description of feature six here"
+          "title": "Priority Support",
+          "description": "Get fast, expert help from our AI specialists whenever you need assistance"
         }
       }
     },
@@ -867,130 +884,134 @@
       "description": "Choose the plan that works best for you"
     },
     "faqs": {
-      "title": "FAQ",
-      "subtitle": "Frequently Asked Questions",
+      "title": "Frequently Asked Questions",
+      "subtitle": "Everything you need to know about Z-Tools",
       "items": {
         "item-1": {
-          "question": "Do you offer a free trial?",
-          "answer": "Yes, we offer a 7-day free trial."
+          "question": "What types of AI tools does Z-Tools offer?",
+          "answer": "Z-Tools offers over 100+ AI tools across writing, image generation, video creation, audio processing, data analysis, chatbots, and more. We continuously add new tools as AI technology advances."
         },
         "item-2": {
-          "question": "How do I cancel my subscription?",
-          "answer": "You can cancel your subscription by visiting the billing page."
+          "question": "Do I need technical knowledge to use Z-Tools?",
+          "answer": "No technical knowledge required! Z-Tools is designed for everyone, from complete beginners to AI experts. Our intuitive interface makes advanced AI accessible to all users."
         },
         "item-3": {
-          "question": "Can I change my plan?",
-          "answer": "Yes, you can change your plan at any time by visiting the billing page."
+          "question": "How does pricing work?",
+          "answer": "We offer flexible pricing plans including a free tier to get started. You can choose from monthly, yearly, or pay-per-use options based on your needs."
         },
         "item-4": {
-          "question": "What is the refund policy?",
-          "answer": "We offer a 30-day money-back guarantee if you are not happy with our product."
+          "question": "Can I integrate Z-Tools with my existing workflow?",
+          "answer": "Yes! Z-Tools offers comprehensive API access, browser extensions, and integrations with popular platforms to seamlessly fit into your existing workflow."
         },
         "item-5": {
-          "question": "Can't find what you're looking for?",
-          "answer": "Please contact our customer support team at support@mksaas.com"
+          "question": "Is my data secure with Z-Tools?",
+          "answer": "Absolutely. We use enterprise-grade security measures, encrypt all data in transit and at rest, and never share your data with third parties. Your privacy is our priority."
+        },
+        "item-6": {
+          "question": "Can I try Z-Tools before committing to a paid plan?",
+          "answer": "Yes! We offer a generous free tier with access to many tools, plus a 14-day free trial of our premium features. No credit card required to start."
         }
       }
     },
     "testimonials": {
-      "title": "Testimonials",
-      "subtitle": "What our customers are saying",
+      "title": "What Our Users Say",
+      "subtitle": "Real feedback from real users",
       "items": {
         "item-1": {
-          "name": "Jonathan Yombo",
-          "role": "Software Engineer",
-          "image": "https://randomuser.me/api/portraits/men/1.jpg",
-          "quote": "MkSaaS is really extraordinary and very practical, no need to break your head. A real gold mine."
+          "name": "Sarah Chen",
+          "role": "Content Creator",
+          "image": "https://randomuser.me/api/portraits/women/1.jpg",
+          "quote": "Z-Tools has revolutionized my content creation workflow. The AI writing tools help me generate ideas and draft content 10x faster than before."
         },
         "item-2": {
-          "name": "Yves Kalume",
-          "role": "GDE - Android",
-          "image": "https://randomuser.me/api/portraits/men/6.jpg",
-          "quote": "With no experience in webdesign I just redesigned my entire website in a few minutes with tailwindcss thanks to MkSaaS."
+          "name": "Marcus Johnson",
+          "role": "Digital Marketer",
+          "image": "https://randomuser.me/api/portraits/men/2.jpg",
+          "quote": "The image generation tools are incredible. I can create professional marketing visuals without hiring a designer. It's saved my agency thousands of dollars."
         },
         "item-3": {
-          "name": "Yucel Faruksahan",
-          "role": "Tailkits Creator",
-          "image": "https://randomuser.me/api/portraits/men/7.jpg",
-          "quote": "Great work on MkSaaS template. This is one of the best personal website that I have seen so far :)"
+          "name": "Emily Rodriguez",
+          "role": "Small Business Owner",
+          "image": "https://randomuser.me/api/portraits/women/3.jpg",
+          "quote": "As a solo entrepreneur, Z-Tools gives me access to AI capabilities I could never afford individually. It's like having an entire AI team at my fingertips."
         },
         "item-4": {
-          "name": "Anonymous author",
-          "role": "Product Manager",
-          "image": "https://randomuser.me/api/portraits/men/8.jpg",
-          "quote": "I downloaded the one of MkSaaS template which is very clear to understand at the start and you could modify the codes/blocks to fit perfectly on your purpose of the page."
+          "name": "David Kim",
+          "role": "Software Developer",
+          "image": "https://randomuser.me/api/portraits/men/4.jpg",
+          "quote": "The API integration is seamless. I've built Z-Tools into our development workflow and it's dramatically improved our productivity."
         },
         "item-5": {
-          "name": "Shekinah Tshiokufila",
-          "role": "Senior Software Engineer",
-          "image": "https://randomuser.me/api/portraits/men/4.jpg",
-          "quote": "MkSaaS is redefining the standard of web design, with these blocks it provides an easy and efficient way for those who love beauty but may lack the time to implement it."
+          "name": "Lisa Thompson",
+          "role": "Video Producer",
+          "image": "https://randomuser.me/api/portraits/women/5.jpg",
+          "quote": "The AI video tools are game-changing. I can now produce high-quality video content in minutes instead of hours. My clients are amazed by the turnaround time."
         },
         "item-6": {
-          "name": "Oketa Fred",
-          "role": "Fullstack Developer",
-          "image": "https://randomuser.me/api/portraits/men/2.jpg",
-          "quote": "I absolutely love MkSaaS! The component blocks are beautifully designed and easy to use, which makes creating a great-looking website a breeze."
+          "name": "James Park",
+          "role": "Data Analyst",
+          "image": "https://randomuser.me/api/portraits/men/6.jpg",
+          "quote": "The data analysis tools have transformed how I work with complex datasets. What used to take days now takes hours, and the insights are incredibly accurate."
         },
         "item-7": {
-          "name": "Zeki",
-          "role": "Founder of ChatExtend",
-          "image": "https://randomuser.me/api/portraits/men/5.jpg",
-          "quote": "MkSaaS is the perfect fusion of simplicity and versatility, enabling us to create UIs that are as stunning as they are user-friendly."
+          "name": "Maria Garcia",
+          "role": "Marketing Manager",
+          "image": "https://randomuser.me/api/portraits/women/7.jpg",
+          "quote": "Z-Tools has become our go-to platform for all marketing content creation. The AI writing tools help us create compelling copy, and the image generation saves us thousands on design costs."
         },
         "item-8": {
-          "name": "Joseph Kitheka",
-          "role": "Fullstack Developer",
-          "image": "https://randomuser.me/api/portraits/men/9.jpg",
-          "quote": "MkSaaS has transformed the way I develop web applications. Their extensive collection of UI components, blocks, and templates has significantly accelerated my workflow."
+          "name": "Robert Chen",
+          "role": "Freelance Designer",
+          "image": "https://randomuser.me/api/portraits/men/8.jpg",
+          "quote": "As a freelancer, Z-Tools gives me access to professional-grade AI tools I couldn't afford individually. It's like having an entire creative team at my disposal."
         },
         "item-9": {
-          "name": "Khatab Wedaa",
-          "role": "MerakiUI Creator",
-          "image": "https://randomuser.me/api/portraits/men/10.jpg",
-          "quote": "MkSaaS is an elegant, clean, and responsive tailwind css components it's very helpful to start fast with your project."
+          "name": "Amanda Wright",
+          "role": "Podcast Host",
+          "image": "https://randomuser.me/api/portraits/women/9.jpg",
+          "quote": "The AI audio tools have revolutionized my podcast production. From voice enhancement to automated transcription, Z-Tools handles everything seamlessly."
         },
         "item-10": {
-          "name": "Rodrigo Aguilar",
-          "role": "TailwindAwesome Creator",
-          "image": "https://randomuser.me/api/portraits/men/11.jpg",
-          "quote": "I love MkSaaS ❤️. The component blocks are well-structured, simple to use, and beautifully designed. It makes it really easy to have a good-looking website in no time."
+          "name": "Michael Turner",
+          "role": "E-learning Developer",
+          "image": "https://randomuser.me/api/portraits/men/10.jpg",
+          "quote": "Creating educational content has never been easier. Z-Tools' AI video and text generation capabilities help me produce engaging learning materials at scale."
         },
         "item-11": {
-          "name": "Eric Ampire",
-          "role": "@GoogleDevExpert for Android",
-          "image": "https://randomuser.me/api/portraits/men/12.jpg",
-          "quote": "MkSaaS templates are the perfect solution for anyone who wants to create a beautiful and functional website without any web design experience."
+          "name": "Sophie Laurent",
+          "role": "Social Media Strategist",
+          "image": "https://randomuser.me/api/portraits/women/11.jpg",
+          "quote": "Z-Tools is a game-changer for social media management. From generating engaging captions to creating stunning visuals, it's streamlined our entire content workflow."
         },
         "item-12": {
-          "name": "Roland Tubonge",
-          "role": "Software Engineer",
-          "image": "https://randomuser.me/api/portraits/men/13.jpg",
-          "quote": "MkSaaS is so well designed that even with a very poor knowledge of web design you can do miracles. Let yourself be seduced!"
+          "name": "Daniel Rodriguez",
+          "role": "Startup Founder",
+          "image": "https://randomuser.me/api/portraits/men/12.jpg",
+          "quote": "Running a startup means wearing many hats. Z-Tools empowers our small team to compete with much larger companies by giving us access to enterprise-level AI capabilities."
         }
       }
     },
     "stats": {
-      "title": "Stats",
-      "subtitle": "MkSaaS in numbers",
-      "description": "MkSaaS lets you make AI SaaS in days, simply and effortlessly",
+      "title": "Trusted by Professionals",
+      "subtitle": "Z-Tools in numbers",
+      "description": "Join thousands of satisfied users who trust Z-Tools for their AI needs",
       "items": {
         "item-1": {
-          "title": "Stars on GitHub"
-        },
-        "item-2": {
           "title": "Active Users"
         },
+        "item-2": {
+          "title": "AI Tools Available"
+        },
         "item-3": {
-          "title": "Powered Apps"
+          "title": "Tasks Completed"
         }
       }
     },
     "calltoaction": {
-      "title": "Start Building",
-      "description": "MkSaaS lets you make AI SaaS in days, simply and effortlessly",
-      "primaryButton": "Get Started",
-      "secondaryButton": "See Demo"
+      "title": "Ready to Supercharge Your Productivity?",
+      "description": "Join thousands of professionals who use Z-Tools to unlock the power of AI in their daily work.",
+      "primaryButton": "Get Started Free",
+      "secondaryButton": "View Pricing"
     }
   },
   "AITextPage": {
@@ -1044,18 +1065,18 @@
   },
   "AIImagePage": {
     "title": "AI Image",
-    "description": "MkSaaS lets you make AI SaaS in days, simply and effortlessly"
+    "description": "Z-Tools lets you make AI SaaS in days, simply and effortlessly"
   },
   "AIChatPage": {
     "title": "AI Chat",
-    "description": "MkSaaS lets you make AI SaaS in days, simply and effortlessly"
+    "description": "Z-Tools lets you make AI SaaS in days, simply and effortlessly"
   },
   "AIVideoPage": {
     "title": "AI Video",
-    "description": "MkSaaS lets you make AI SaaS in days, simply and effortlessly"
+    "description": "Z-Tools lets you make AI SaaS in days, simply and effortlessly"
   },
   "AIAudioPage": {
     "title": "AI Audio",
-    "description": "MkSaaS lets you make AI SaaS in days, simply and effortlessly"
+    "description": "Z-Tools lets you make AI SaaS in days, simply and effortlessly"
   }
 }

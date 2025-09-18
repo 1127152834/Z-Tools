@@ -1,12 +1,15 @@
 'use server';
 
-import { validateTurnstileToken } from '@/lib/captcha';
+import { validateCaptchaToken } from '@/lib/captcha';
 import { actionClient } from '@/lib/safe-action';
 import { z } from 'zod';
 
-// Captcha validation schema
+// Custom captcha validation schema
 const captchaSchema = z.object({
-  captchaToken: z.string().min(1, { error: 'Captcha token is required' }),
+  captchaToken: z.object({
+    captchaId: z.string(),
+    answer: z.string(),
+  }),
 });
 
 // Create a safe action for captcha validation
@@ -16,7 +19,7 @@ export const validateCaptchaAction = actionClient
     const { captchaToken } = parsedInput;
 
     try {
-      const isValid = await validateTurnstileToken(captchaToken);
+      const isValid = await validateCaptchaToken(captchaToken);
 
       return {
         success: true,

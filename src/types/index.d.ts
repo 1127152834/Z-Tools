@@ -76,13 +76,11 @@ export interface SocialConfig {
  * Website features
  */
 export interface FeaturesConfig {
-  enableCrispChat?: boolean;          // Whether to enable the crisp chat
+  enableCustomerSupportChat?: boolean; // Whether to enable custom customer support chat
+  enableCustomCaptcha?: boolean;      // Whether to enable custom captcha system (free)
   enableUpgradeCard?: boolean;        // Whether to enable the upgrade card in the sidebar
   enableUpdateAvatar?: boolean;       // Whether to enable the update avatar in settings
-  enableAffonsoAffiliate?: boolean;   // Whether to enable affonso affiliate
-  enablePromotekitAffiliate?: boolean;   // Whether to enable promotekit affiliate
   enableDatafastRevenueTrack?: boolean;   // Whether to enable datafast revenue tracking
-  enableTurnstileCaptcha?: boolean;   // Whether to enable turnstile captcha
 }
 
 /**
@@ -104,6 +102,9 @@ export interface AuthConfig {
   enableGoogleLogin?: boolean;       // Whether to enable google login
   enableGithubLogin?: boolean;       // Whether to enable github login
   enableCredentialLogin?: boolean;   // Whether to enable email/password login
+  enableWechatLogin?: boolean;       // Whether to enable WeChat login
+  enableWeiboLogin?: boolean;        // Whether to enable Weibo login
+  enableQQLogin?: boolean;           // Whether to enable QQ login
 }
 
 /**
@@ -134,7 +135,7 @@ export interface DocsConfig {
  * Mail configuration
  */
 export interface MailConfig {
-  provider: 'resend';                // The email provider, only resend is supported for now
+  provider: 'resend' | 'aliyun-directmail' | 'tencent-ses'; // The email provider
   fromEmail?: string;                // The email address to send from
   supportEmail?: string;             // The email address to send support emails to
 }
@@ -144,7 +145,7 @@ export interface MailConfig {
  */
 export interface NewsletterConfig {
   enable: boolean;                   // Whether to enable the newsletter
-  provider: 'resend';                 // The newsletter provider, only resend is supported for now
+  provider: 'resend' | 'mail-newsletter';  // The newsletter provider
   autoSubscribeAfterSignUp?: boolean; // Whether to automatically subscribe users to the newsletter after sign up
 }
 
@@ -160,7 +161,7 @@ export interface StorageConfig {
  * Payment configuration
  */
 export interface PaymentConfig {
-  provider: 'stripe';                // The payment provider, only stripe is supported for now
+  provider: 'alipay' | 'wechat';    // 支付提供商：支付宝或微信支付
 }
 
 /**

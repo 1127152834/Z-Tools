@@ -11,11 +11,11 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { LocaleLink } from '@/i18n/navigation';
 import { ChevronRight } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 import type * as React from 'react';
 
-export default function IntegrationSection() {
-  const t = useTranslations('HomePage.integration');
+export default async function IntegrationSection() {
+  const t = await getTranslations('HomePage.integration');
 
   return (
     <section id="integration" className="px-4 py-16">
@@ -32,6 +32,7 @@ export default function IntegrationSection() {
           <IntegrationCard
             title={t('items.item-1.title')}
             description={t('items.item-1.description')}
+            learnMoreText={t('learnMore')}
           >
             <Gemini />
           </IntegrationCard>
@@ -39,6 +40,7 @@ export default function IntegrationSection() {
           <IntegrationCard
             title={t('items.item-2.title')}
             description={t('items.item-2.description')}
+            learnMoreText={t('learnMore')}
           >
             <Replit />
           </IntegrationCard>
@@ -46,6 +48,7 @@ export default function IntegrationSection() {
           <IntegrationCard
             title={t('items.item-3.title')}
             description={t('items.item-3.description')}
+            learnMoreText={t('learnMore')}
           >
             <MagicUI />
           </IntegrationCard>
@@ -53,6 +56,7 @@ export default function IntegrationSection() {
           <IntegrationCard
             title={t('items.item-4.title')}
             description={t('items.item-4.description')}
+            learnMoreText={t('learnMore')}
           >
             <VSCodium />
           </IntegrationCard>
@@ -60,6 +64,7 @@ export default function IntegrationSection() {
           <IntegrationCard
             title={t('items.item-5.title')}
             description={t('items.item-5.description')}
+            learnMoreText={t('learnMore')}
           >
             <MediaWiki />
           </IntegrationCard>
@@ -67,6 +72,7 @@ export default function IntegrationSection() {
           <IntegrationCard
             title={t('items.item-6.title')}
             description={t('items.item-6.description')}
+            learnMoreText={t('learnMore')}
           >
             <GooglePaLM />
           </IntegrationCard>
@@ -81,13 +87,14 @@ const IntegrationCard = ({
   description,
   children,
   link = '#',
+  learnMoreText,
 }: {
   title: string;
   description: string;
   children: React.ReactNode;
   link?: string;
+  learnMoreText: string;
 }) => {
-  const t = useTranslations('HomePage.integration');
 
   return (
     <Card className="p-6 bg-transparent hover:bg-accent dark:hover:bg-card">
@@ -109,7 +116,7 @@ const IntegrationCard = ({
             className="gap-1 pr-2 shadow-none"
           >
             <LocaleLink href={link}>
-              {t('learnMore')}
+              {learnMoreText}
               <ChevronRight className="ml-0 !size-3.5 opacity-50" />
             </LocaleLink>
           </Button>

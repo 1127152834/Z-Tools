@@ -50,7 +50,7 @@ export const createCheckoutAction = userActionClient
         userName: currentUser.name,
       };
 
-      // https://datafa.st/docs/stripe-checkout-api
+      // https://datafa.st/docs/alipay-checkout-api
       // if datafast analytics is enabled, add the revenue attribution to the metadata
       if (websiteConfig.features.enableDatafastRevenueTrack) {
         const cookieStore = await cookies();

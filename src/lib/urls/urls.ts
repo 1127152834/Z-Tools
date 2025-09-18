@@ -95,13 +95,12 @@ export function getImageUrl(image: string): string {
 }
 
 /**
- * Get the Stripe dashboard customer URL
- * @param customerId - The Stripe customer ID
- * @returns The Stripe dashboard customer URL
+ * Get the payment provider customer URL
+ * @param customerId - The customer ID from payment provider
+ * @returns The payment provider customer management URL
  */
-export function getStripeDashboardCustomerUrl(customerId: string): string {
-  if (process.env.NODE_ENV === 'development') {
-    return `https://dashboard.stripe.com/test/customers/${customerId}`;
-  }
-  return `https://dashboard.stripe.com/customers/${customerId}`;
+export function getPaymentDashboardCustomerUrl(customerId: string): string {
+  // For Alipay/WeChat merchants, return merchant dashboard URL
+  // This would typically be configured per merchant account
+  return `https://merchant.alipay.com/customer/${customerId}`;
 }

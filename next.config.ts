@@ -18,6 +18,19 @@ const nextConfig: NextConfig = {
     // removeConsole: process.env.NODE_ENV === 'production',
   },
 
+  // Webpack 配置来处理 Node.js polyfills
+  webpack: (config, { isServer }) => {
+    if (!isServer) {
+      config.resolve.fallback = {
+        ...config.resolve.fallback,
+        crypto: false,
+        stream: false,
+        util: false,
+      };
+    }
+    return config;
+  },
+
   images: {
     // https://vercel.com/docs/image-optimization/managing-image-optimization-costs#minimizing-image-optimization-costs
     // https://nextjs.org/docs/app/api-reference/components/image#unoptimized
@@ -47,10 +60,6 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'html.tailus.io',
-      },
-      {
-        protocol: 'https',
-        hostname: 'service.firecrawl.dev',
       },
     ],
   },

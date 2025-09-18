@@ -1,4 +1,8 @@
-import { adminClient, inferAdditionalFields } from 'better-auth/client/plugins';
+import {
+  adminClient,
+  genericOAuthClient,
+  inferAdditionalFields,
+} from 'better-auth/client/plugins';
 import { createAuthClient } from 'better-auth/react';
 import type { auth } from './auth';
 import { getBaseUrl } from './urls/urls';
@@ -13,5 +17,8 @@ export const authClient = createAuthClient({
     adminClient(),
     // https://www.better-auth.com/docs/concepts/typescript#inferring-additional-fields-on-client
     inferAdditionalFields<typeof auth>(),
+    // https://www.better-auth.com/docs/plugins/generic-oauth#client-plugin
+    // 国内社交登录客户端插件
+    genericOAuthClient(),
   ],
 });
