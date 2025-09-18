@@ -233,6 +233,7 @@
       "confirmPassword": "Confirm Password",
       "signUp": "Sign Up",
       "signInHint": "Already have an account? Sign in",
+      "signUpSuccess": "Registration successful! You can now sign in.",
       "checkEmail": "Please check your email inbox",
       "showPassword": "Show password",
       "hidePassword": "Hide password",

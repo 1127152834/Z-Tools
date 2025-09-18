@@ -42,12 +42,7 @@ export const LoginWrapper = ({
     router.push(loginPath);
   };
 
-  // this is to prevent the login wrapper from being rendered on the server side
-  // and causing a hydration error
-  if (!mounted) {
-    return null;
-  }
-
+  // Render children immediately for modal mode to avoid hydration issues
   if (mode === 'modal') {
     return (
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
@@ -60,6 +55,12 @@ export const LoginWrapper = ({
         </DialogContent>
       </Dialog>
     );
+  }
+
+  // this is to prevent the login wrapper from being rendered on the server side
+  // and causing a hydration error
+  if (!mounted) {
+    return null;
   }
 
   return (

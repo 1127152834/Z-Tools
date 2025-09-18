@@ -217,9 +217,7 @@ export function Navbar({ scroll }: NavBarProps) {
 
           {/* navbar right show sign in or user */}
           <div className="flex items-center gap-x-4">
-            {!mounted || isPending ? (
-              <Skeleton className="size-8 border rounded-full" />
-            ) : currentUser ? (
+            {currentUser ? (
               <>
                 {/* <CreditsBalanceButton /> */}
                 <UserButton user={currentUser} />

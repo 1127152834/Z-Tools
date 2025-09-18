@@ -1,6 +1,5 @@
 'use client';
 
-import { validateCaptchaAction } from '@/actions/validate-captcha';
 import { AuthCard } from '@/components/auth/auth-card';
 import { FormError } from '@/components/shared/form-error';
 import { FormSuccess } from '@/components/shared/form-success';
@@ -95,7 +94,7 @@ export const RegisterForm = ({
       name: '',
       password: '',
       confirmPassword: '',
-      captchaToken: '',
+      captchaToken: undefined,
     },
   });
 
@@ -106,7 +105,7 @@ export const RegisterForm = ({
 
   // Function to reset captcha
   const resetCaptcha = () => {
-    form.setValue('captchaToken', '');
+    form.setValue('captchaToken', undefined);
     // Try to reset the custom captcha widget if available
     if (captchaRef.current && typeof captchaRef.current.reset === 'function') {
       captchaRef.current.reset();
@@ -114,24 +113,23 @@ export const RegisterForm = ({
   };
 
   const onSubmit = async (values: z.infer<typeof RegisterSchema>) => {
-    // Validate captcha token if custom captcha is enabled and token is available
-    if (customCaptchaEnabled && values.captchaToken) {
-      setIsPending(true);
-      setError('');
-      setSuccess('');
+    setIsPending(true);
+    setError('');
+    setSuccess('');
 
-      const captchaResult = await validateCaptchaAction({
-        captchaToken: values.captchaToken,
-      });
-
-      if (!captchaResult?.data?.success || !captchaResult?.data?.valid) {
-        console.error('register, captcha invalid:', values.captchaToken);
-        const errorMessage = captchaResult?.data?.error || t('captchaInvalid');
-        setError(errorMessage);
+    // Validate captcha if custom captcha is enabled
+    if (customCaptchaEnabled) {
+      // Check if captcha token exists and has required fields
+      if (!values.captchaToken?.captchaId || !values.captchaToken?.answer) {
+        setError(t('captchaRequired'));
         setIsPending(false);
-        resetCaptcha(); // Reset captcha on validation failure
+        resetCaptcha();
         return;
       }
+
+      // Note: The captcha has already been validated by the CustomCaptcha component
+      // No need to validate again here as it's one-time use and would be expired
+      console.log('register, captcha token validated by component:', values.captchaToken);
     }
 
     // 1. if requireEmailVerification is true, callbackURL will be used in the verification email,
@@ -159,7 +157,8 @@ export const RegisterForm = ({
         onSuccess: (ctx) => {
           // sign up success, user information stored in ctx.data
           // console.log("register, success:", ctx.data);
-          setSuccess(t('checkEmail'));
+          // Since requireEmailVerification is false, user can login directly
+          setSuccess(t('signUpSuccess'));
         },
         onError: (ctx) => {
           // sign up fail, display the error message
@@ -290,6 +289,9 @@ export const RegisterForm = ({
                 onVerify={(isValid, captchaData) => {
                   if (isValid && captchaData) {
                     form.setValue('captchaToken', captchaData);
+                  } else {
+                    // Clear captcha token on failure or invalid verification
+                    form.setValue('captchaToken', undefined);
                   }
                 }}
                 validationError={

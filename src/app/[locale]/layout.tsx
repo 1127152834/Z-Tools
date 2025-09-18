@@ -6,11 +6,11 @@ import {
   fontNotoSerif,
 } from '@/assets/fonts';
 import { TailwindIndicator } from '@/components/layout/tailwind-indicator';
+import { NuqsProvider } from '@/components/providers/nuqs-provider';
 import { routing } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
 import { type Locale, NextIntlClientProvider, hasLocale } from 'next-intl';
 import { notFound } from 'next/navigation';
-import { NuqsProvider } from '@/components/providers/nuqs-provider';
 import type { ReactNode } from 'react';
 import { Toaster } from 'sonner';
 import { Providers } from './providers';

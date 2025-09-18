@@ -10,9 +10,7 @@ interface NuqsProviderProps {
 export function NuqsProvider({ children }: NuqsProviderProps) {
   return (
     <Suspense fallback={<div>{children}</div>}>
-      <NuqsAdapter>
-        {children}
-      </NuqsAdapter>
+      <NuqsAdapter>{children}</NuqsAdapter>
     </Suspense>
   );
 }

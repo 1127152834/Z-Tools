@@ -233,6 +233,7 @@
       "confirmPassword": "确认密码",
       "signUp": "注册",
       "signInHint": "已经有账号？登录",
+      "signUpSuccess": "注册成功！现在您可以登录了。",
       "checkEmail": "请检查您的邮箱",
       "showPassword": "显示密码",
       "hidePassword": "隐藏密码",

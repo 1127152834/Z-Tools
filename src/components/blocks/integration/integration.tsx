@@ -95,7 +95,6 @@ const IntegrationCard = ({
   link?: string;
   learnMoreText: string;
 }) => {
-
   return (
     <Card className="p-6 bg-transparent hover:bg-accent dark:hover:bg-card">
       <div className="relative">
