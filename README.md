@@ -14,6 +14,10 @@ The documentation is available on the [website](https://z-tools.com/docs). It in
 
 If you found anything that could be improved, please let me know.
 
+## Contributing
+
+New contributors should review the internal [Repository Guidelines](AGENTS.md) for project structure, workflows, and pull request expectations before starting work.
+
 ## Links
 
 - 🔥 website: [z-tools.com](https://z-tools.com)
